@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090809">
+<meta name="description" content="Markida｜游戏配乐作曲与音乐设计。">
+<title>Markida — 游戏配乐 / 音乐设计</title>
+<style>
+:root{--bg:#090809;--panel:#110d0e;--panel2:#181112;--white:#f2eeeb;--muted:#aaa09d;--dim:#766d6b;--red:#a52c38;--red2:#c74750;--line:rgba(242,238,235,.16);--mono:"SFMono-Regular",Consolas,monospace;--serif:"Iowan Old Style","Palatino Linotype","Songti SC",serif;--sans:Inter,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;--page:calc(100% - 112px)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--white);font-family:var(--sans);overflow:hidden}body{isolation:isolate;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}img{display:block;max-width:100%}
+body:after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.mono{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase}.muted{color:var(--muted)}.red{color:var(--red2)}
+/* fixed global navigation */
+.topbar{position:fixed;z-index:70;left:0;right:0;top:0;height:76px;padding:0 42px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:linear-gradient(180deg,rgba(7,6,7,.78),rgba(7,6,7,0));}
+.logo{display:flex;align-items:center;gap:12px;width:max-content}.logo-mark{width:31px;height:31px;display:grid;place-items:center;border:1px solid rgba(199,71,80,.85);color:var(--white);font:italic 19px var(--serif);transform:rotate(-8deg)}.logo-name{font:9px var(--mono);letter-spacing:.18em;color:rgba(242,238,235,.83)}.logo-name small{display:block;color:var(--dim);font-size:8px;margin-top:5px}
+.nav{display:flex;align-items:center;gap:38px}.nav button{border:0;background:none;padding:10px 0 9px;color:rgba(242,238,235,.61);font:10px var(--mono);letter-spacing:.12em;cursor:pointer;position:relative;transition:color .25s}.nav button:after{content:"";position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--red2);transition:width .3s}.nav button:hover,.nav button.active{color:var(--white)}.nav button.active:after{width:100%}
+.top-right{justify-self:end;display:flex;align-items:center;gap:20px}.top-right a{font:9px var(--mono);letter-spacing:.14em;color:rgba(242,238,235,.63)}.top-right a:hover{color:white}
+/* deck / page switching */
+.deck{position:fixed;inset:0;overflow:hidden}.deck-track{position:relative;height:100%;width:100%;display:block;isolation:isolate}.page{position:absolute;inset:0;width:100%;height:100%;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(199,71,80,.65) transparent;overscroll-behavior:contain;background:var(--bg);padding:106px 0 112px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .76s cubic-bezier(.22,.68,.2,1),visibility 0s linear .76s;will-change:opacity}.page.is-active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .76s cubic-bezier(.22,.68,.2,1),visibility 0s linear 0s}.page::-webkit-scrollbar{width:5px}.page::-webkit-scrollbar-thumb{background:rgba(199,71,80,.6)}.page-shell{width:var(--page);max-width:1440px;margin:0 auto;position:relative;z-index:2}.page-kicker{display:flex;align-items:center;gap:11px;color:var(--red2);font:9px var(--mono);letter-spacing:.17em}.page-kicker:before{content:"";width:27px;height:1px;background:currentColor}.page-title{margin:17px 0 0;font-size:clamp(46px,5.6vw,94px);font-weight:480;line-height:.98;letter-spacing:-.075em}.page-title em{font-family:var(--serif);font-weight:400;color:#d9c7c4}.page-desc{color:rgba(242,238,235,.67);font-size:12px;line-height:2;max-width:470px}
+/* HOME */
+.home{padding:0;display:flex;align-items:center;background:#090809;isolation:isolate}.home-art{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;opacity:.9}.home:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,6,7,.92) 0%,rgba(8,6,7,.69) 38%,rgba(8,6,7,.15) 100%),linear-gradient(0deg,rgba(8,6,7,.66),transparent 50%,rgba(8,6,7,.25))}.home:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 72% 32%,rgba(151,31,44,.22),transparent 36%);pointer-events:none}.home-copy{width:var(--page);max-width:1440px;margin:0 auto;padding:60px 0 32px;position:relative;z-index:2}.home-eyebrow{color:rgba(242,238,235,.74);font:10px var(--mono);letter-spacing:.2em}.home h1{font-size:clamp(64px,8.48vw,152px);line-height:.92;letter-spacing:-.08em;font-weight:530;margin:28px 0 24px;max-width:900px}.home h1 span{display:block;color:#d9c7c4;font-family:var(--serif);font-weight:400;font-style:italic;padding-left:clamp(25px,5.6vw,100px)}.home-desc{max-width:440px;margin:0;color:rgba(242,238,235,.64);font-size:13px;line-height:2.1}.home-actions{display:flex;align-items:center;gap:30px;margin-top:36px}.primary-link{display:inline-flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(199,71,80,.75);font-size:11px;letter-spacing:.1em;transition:gap .25s}.primary-link:hover{gap:23px}.primary-link b{font-size:18px;color:var(--red2);font-weight:400}.home-note{color:rgba(242,238,235,.38);font:9px var(--mono);letter-spacing:.15em}.home-vertical{position:absolute;right:43px;top:42%;writing-mode:vertical-rl;color:rgba(242,238,235,.38);font:9px var(--mono);letter-spacing:.2em}.home-soundwave{position:absolute;right:9%;bottom:21%;width:min(28vw,440px);height:80px;opacity:.25;z-index:1;pointer-events:none}
+/* bottom page navigator */
+.pager{position:fixed;z-index:75;left:42px;right:42px;bottom:28px;display:grid;grid-template-columns:40px minmax(160px,520px) 40px;align-items:center;gap:22px;pointer-events:none}.pager button{pointer-events:auto;width:40px;height:40px;border:0;background:transparent;display:grid;place-items:center;font-size:26px;color:rgba(242,238,235,.72);cursor:pointer;transition:color .25s,transform .25s}.pager button:hover{color:white;transform:scale(1.1)}.pager button:disabled{opacity:.2;cursor:default;transform:none}.pager-center{display:grid;grid-template-columns:34px minmax(50px,1fr) 34px;align-items:center;gap:14px}.pager-num{font:11px var(--mono);color:var(--white);text-align:center}.pager-num.muted{color:rgba(242,238,235,.42)}.pager-track{height:1px;background:rgba(242,238,235,.3);position:relative}.pager-fill{height:2px;width:33.333%;background:#f2eeeb;position:absolute;left:0;top:-.5px;transition:width .7s cubic-bezier(.2,.75,.18,1)}.pager-caption{position:absolute;right:0;bottom:12px;color:rgba(242,238,235,.35);font:8px var(--mono);letter-spacing:.18em;transform:translateY(0)}
+/* portfolio page */
+.portfolio{background:radial-gradient(ellipse at 88% 10%,rgba(100,24,31,.24),transparent 34%),linear-gradient(130deg,#0c090a,#100b0c 58%,#080708)}.portfolio:before{content:"WORKS";position:absolute;top:98px;right:-38px;color:rgba(255,255,255,.022);font:clamp(130px,19.2vw,330px) var(--serif);letter-spacing:-.1em;pointer-events:none}.portfolio-header{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:33px}.portfolio-header .page-desc{margin:0 0 5px}.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.project-card{height:clamp(220px,23.2vw,340px);position:relative;overflow:hidden;border:1px solid rgba(242,238,235,.13);background:#171012;isolation:isolate}.project-card.wide{grid-column:1/-1;height:clamp(190px,17.6vw,260px)}.project-bg{position:absolute;inset:-4%;z-index:-2;background:radial-gradient(ellipse at 72% 35%,rgba(151,34,47,.56),transparent 32%),linear-gradient(130deg,#281417,#151011 57%,#080708);background-size:cover;background-position:center;transition:transform .8s,filter .8s}.project-card:nth-child(2) .project-bg{background:radial-gradient(ellipse at 34% 58%,rgba(105,30,42,.6),transparent 29%),linear-gradient(135deg,#1a1013,#2a1719 55%,#090708)}.project-card:nth-child(3) .project-bg{background:radial-gradient(ellipse at 76% 50%,rgba(124,30,42,.52),transparent 32%),linear-gradient(110deg,#0f0b0c,#281416 58%,#080708)}.project-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,6,7,.88),rgba(8,6,7,.24)),linear-gradient(0deg,rgba(8,6,7,.68),transparent 70%)}.project-card:hover .project-bg{transform:scale(1.055);filter:saturate(1.18)}.project-content{height:100%;padding:24px;display:flex;flex-direction:column;justify-content:space-between}.project-top{display:flex;justify-content:space-between;color:rgba(242,238,235,.52);font:9px var(--mono);letter-spacing:.15em}.project-bottom{display:flex;align-items:end;justify-content:space-between;gap:14px}.project-bottom h3{font-size:clamp(25px,2.72vw,43px);font-weight:480;letter-spacing:-.06em;margin:0}.project-bottom p{margin:8px 0 0;color:rgba(242,238,235,.66);font-size:10px;line-height:1.8;max-width:490px}.upload-btn,.audio-btn{border:0;border-bottom:1px solid rgba(199,71,80,.8);background:none;color:#e4a5a7;padding:0 0 7px;white-space:nowrap;cursor:pointer;font:9px var(--mono);letter-spacing:.1em}.upload-btn:hover,.audio-btn:hover{color:white}.file-hidden{display:none!important}
+.music-directions{margin-top:46px}.subhead{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}.subhead h2{font-size:clamp(24px,2.4vw,36px);font-weight:450;letter-spacing:-.05em;margin:0}.subhead span{font:9px var(--mono);color:var(--dim);letter-spacing:.15em}.direction-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.direction{min-height:210px;padding:23px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.005));position:relative;overflow:hidden}.direction:before{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(199,71,80,.22);border-radius:50%;right:-55px;top:-60px;box-shadow:0 0 0 18px rgba(199,71,80,.035),0 0 0 42px rgba(199,71,80,.025);transform:scaleY(.5) rotate(-32deg)}.direction-num{font:9px var(--mono);color:var(--red2);letter-spacing:.14em}.direction h3{font-size:20px;font-weight:470;line-height:1.35;margin:36px 0 9px}.direction p{font-size:10px;line-height:1.85;color:var(--muted);margin:0;max-width:300px}.direction-foot{display:flex;align-items:center;gap:12px;margin-top:17px;padding-top:13px;border-top:1px solid var(--line)}.audio-status{font:8px var(--mono);color:var(--dim);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.audio-player{display:none;width:100%;height:28px;margin-top:12px;filter:grayscale(1)}
+/* profile page */
+.profile{background:radial-gradient(ellipse at 80% 8%,rgba(106,26,35,.22),transparent 33%),linear-gradient(155deg,#100c0d,#090809 68%)}.profile:before{content:"XU";position:absolute;right:-30px;top:35px;color:rgba(255,255,255,.025);font:clamp(220px,32vw,560px) var(--serif);letter-spacing:-.14em;pointer-events:none}.profile-intro{display:grid;grid-template-columns:1fr minmax(220px,330px);gap:60px;align-items:end;margin-bottom:38px;position:relative;z-index:1}.profile-lead{font:clamp(20px,2vw,31px)/1.65 var(--serif);color:#ded3d0;max-width:850px;margin:26px 0 0}.profile-side{border-left:1px solid rgba(199,71,80,.55);padding:0 0 0 20px;color:var(--muted);font-size:11px;line-height:2}.profile-side strong{display:block;font:11px var(--mono);color:#e2a5a7;letter-spacing:.1em;margin-bottom:4px}.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0 45px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.profile-stat{padding:17px 20px 18px 0;border-right:1px solid var(--line)}.profile-stat:not(:first-child){padding-left:20px}.profile-stat:last-child{border:0}.profile-stat strong{font:clamp(24px,2.4vw,38px) var(--serif);color:#d8c5c2;display:block;margin-bottom:5px}.profile-stat span{font:8px/1.8 var(--mono);color:var(--dim);letter-spacing:.1em}
+.profile-columns{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(35px,4.8vw,85px);position:relative;z-index:1}.profile-section-title{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:20px}.profile-section-title h2{font-size:22px;font-weight:450;margin:0;letter-spacing:-.04em}.profile-section-title span{font:8px var(--mono);color:var(--dim);letter-spacing:.13em}.timeline{border-left:1px solid rgba(199,71,80,.5);padding-left:23px;margin-left:4px}.timeline-item{position:relative;padding:0 0 24px}.timeline-item:last-child{padding-bottom:0}.timeline-item:before{content:"";position:absolute;left:-28px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--red2);box-shadow:0 0 0 5px rgba(199,71,80,.12)}.timeline-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.timeline-head h3{margin:0;font-size:14px;font-weight:560}.timeline-head time{font:9px var(--mono);color:#c78387}.timeline-role{font-size:10px;color:#d9c7c4;margin-top:5px}.timeline-item p{font-size:10px;line-height:1.9;color:var(--muted);margin:9px 0 0}.education{margin-top:30px;padding:17px;border:1px solid var(--line);background:rgba(255,255,255,.018);display:flex;gap:20px}.education time{font:9px var(--mono);color:#c78387;white-space:nowrap}.education strong{display:block;font-size:12px;font-weight:550}.education p{font-size:10px;color:var(--muted);line-height:1.8;margin:7px 0 0}
+.skill-groups{display:grid;gap:18px}.skill-group{padding-top:14px;border-top:1px solid var(--line)}.skill-group h3{margin:0 0 11px;color:#c78387;font:8px var(--mono);letter-spacing:.14em}.pills{display:flex;flex-wrap:wrap;gap:7px}.pills span{padding:8px 10px;border:1px solid rgba(242,238,235,.15);font-size:9px;color:#ded5d2}.awards{margin-top:42px}.award-list{display:grid;gap:0}.award{padding:14px 0;border-bottom:1px solid var(--line)}.award time{font:8px var(--mono);color:#c78387}.award h3{font-size:12px;font-weight:550;margin:6px 0}.award p{font-size:9px;line-height:1.8;color:var(--muted);margin:0}.profile-contact{margin:42px 0 14px;padding:24px;border:1px solid rgba(199,71,80,.4);background:linear-gradient(120deg,rgba(112,27,37,.18),rgba(255,255,255,.015));display:flex;align-items:center;justify-content:space-between;gap:24px}.profile-contact h2{font-size:23px;font-weight:450;margin:0}.profile-contact p{font-size:10px;color:var(--muted);margin:8px 0 0}.contact-actions{display:flex;gap:10px;flex-wrap:wrap}.contact-actions a,.contact-actions button{padding:11px 14px;background:transparent;border:1px solid rgba(242,238,235,.28);font:9px var(--mono);letter-spacing:.08em;cursor:pointer}.contact-actions a:hover,.contact-actions button:hover{background:var(--white);color:#181112}
+/* responsive */
+@media(max-width:1125px){:root{--page:calc(100% - 64px)}.topbar{padding:0 25px}.nav{gap:22px}.profile-intro{grid-template-columns:1fr;gap:20px}.profile-side{max-width:400px}.profile-columns{gap:35px}.project-card{height:270px}}
+@media(max-width:800px){:root{--page:calc(100% - 38px)}.topbar{height:66px;padding:0 18px;grid-template-columns:auto 1fr}.logo-name,.top-right{display:none}.nav{justify-self:end;gap:15px}.nav button{font-size:8px;letter-spacing:.04em}.page{padding:90px 0 105px}.home{padding:0}.home-copy{padding-top:55px}.home h1{font-size:clamp(53px,11.2vw,86px);margin:23px 0}.home-desc{max-width:330px;font-size:11px}.home-vertical{right:14px}.home-soundwave{width:44vw;right:5%;bottom:20%}.pager{left:12px;right:12px;bottom:15px;grid-template-columns:30px minmax(140px,1fr) 30px;gap:8px}.pager button{width:30px;height:34px;font-size:22px}.pager-center{grid-template-columns:27px 1fr 27px;gap:9px}.pager-caption{display:none}.portfolio-header{display:block}.portfolio-header .page-desc{margin-top:17px}.project-grid{grid-template-columns:1fr}.project-card,.project-card.wide{grid-column:auto;height:235px}.project-content{padding:19px}.project-bottom h3{font-size:28px}.project-bottom p{font-size:9px}.direction-grid{grid-template-columns:1fr}.direction{min-height:160px}.direction h3{margin-top:24px}.profile-intro{gap:15px}.profile-lead{font-size:20px}.profile-stats{margin:24px 0 34px}.profile-stat{padding-right:8px}.profile-stat:not(:first-child){padding-left:10px}.profile-stat strong{font-size:25px}.profile-stat span{font-size:7px}.profile-columns{grid-template-columns:1fr;gap:36px}.timeline-head{display:block}.timeline-head time{display:block;margin-top:5px}.education{display:block}.education time{display:block;margin-bottom:9px}.profile-contact{display:block}.profile-contact h2{font-size:20px}.contact-actions{margin-top:18px}.page-title{font-size:clamp(46px,10.4vw,70px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* TYPOGRAPHY REFINEMENT / larger navigation, calmer Chinese headline rhythm */
+.topbar{height:86px;padding:0 48px}
+.logo{gap:14px}
+.logo-mark{width:37px;height:37px;font-size:22px}
+.logo-name{font-size:11px;letter-spacing:.19em}
+.logo-name small{font-size:9px;margin-top:6px;letter-spacing:.2em}
+.nav{gap:42px}
+.nav button{font-size:12px;letter-spacing:.1em;padding:12px 0 11px}
+.top-right{gap:24px}
+.top-right a{font-size:11px;letter-spacing:.15em}
+.page-kicker{font-size:11px;letter-spacing:.16em}
+.page-title{font-size:clamp(48px,5.28vw,88px);line-height:1.18;letter-spacing:-.045em;font-weight:520;margin-top:20px}
+.page-title em{font-style:normal;letter-spacing:-.025em}
+.page-desc{font-size:13px;line-height:1.95}
+.home-copy{padding-top:72px;padding-bottom:46px}
+.home-eyebrow{font-size:14px;letter-spacing:.19em}
+.home h1{font-size:clamp(68px,6.35vw,136px);line-height:1.2;letter-spacing:-.055em;font-weight:560;margin:29px 0 28px;max-width:1120px}
+.home h1 span{padding-left:clamp(10px,4vw,68px);margin-top:.035em;line-height:1.24;font-style:normal;letter-spacing:-.035em;white-space:normal}
+.home-desc{font-size:17px;line-height:2.0;max-width:560px}
+.home-actions{margin-top:38px;gap:38px}
+.primary-link{font-size:15px;gap:18px}
+.primary-link b{font-size:22px}
+.home-note{font-size:12px;letter-spacing:.16em}
+.home-vertical{font-size:12px}
+.pager-center{grid-template-columns:38px minmax(50px,1fr) 38px;gap:16px}
+.pager-num{font-size:12px}
+.pager-caption{font-size:9px;letter-spacing:.16em}
+.project-top{font-size:10px}
+.project-bottom h3{font-size:clamp(27px,2.8vw,46px);line-height:1.18;letter-spacing:-.045em}
+.project-bottom p{font-size:12px;line-height:1.9}
+.upload-btn,.audio-btn{font-size:10px}
+.subhead h2{font-size:clamp(26px,2.4vw,40px);line-height:1.22}
+.subhead span{font-size:10px}
+.direction-num{font-size:10px}
+.direction h3{font-size:22px;line-height:1.48;margin-top:32px;letter-spacing:-.025em}
+.direction p{font-size:12px;line-height:1.95}
+.audio-status{font-size:9px}
+.profile-lead{font-size:clamp(21px,1.92vw,30px);line-height:1.75}
+.profile-side{font-size:12px;line-height:2.05}
+.profile-side strong{font-size:12px}
+.profile-stat span{font-size:9px;line-height:1.9}
+.profile-section-title h2{font-size:24px;line-height:1.3}
+.profile-section-title span{font-size:9px}
+.timeline-head h3{font-size:15px}
+.timeline-head time{font-size:10px}
+.timeline-role{font-size:12px}
+.timeline-item p{font-size:11px;line-height:2}
+.education time{font-size:10px}
+.education strong{font-size:13px}
+.education p{font-size:11px;line-height:1.95}
+.skill-group h3{font-size:9px}
+.pills span{font-size:10px;padding:9px 11px}
+.award time{font-size:9px}
+.award h3{font-size:13px}
+.award p{font-size:10px;line-height:1.95}
+.profile-contact h2{font-size:25px;line-height:1.3}
+.profile-contact p{font-size:12px;line-height:1.9}
+.contact-actions a,.contact-actions button{font-size:10px}
+@media(max-width:1125px){
+  .topbar{height:80px;padding:0 28px}
+  .nav{gap:28px}
+  .nav button{font-size:11px}
+  .home h1{font-size:clamp(58px,6.48vw,94px);max-width:900px}
+  .home-desc{font-size:14px}
+  .page-title{font-size:clamp(46px,5.92vw,72px)}
+}
+@media(max-width:800px){
+  .topbar{height:72px;padding:0 18px;grid-template-columns:auto 1fr}
+  .logo-mark{width:32px;height:32px;font-size:19px}
+  .nav{gap:15px}
+  .nav button{font-size:10px;letter-spacing:.02em;padding:10px 0}
+  .home-copy{padding-top:50px;padding-bottom:35px}
+  .home-eyebrow{font-size:10px;letter-spacing:.12em}
+  .home h1{font-size:clamp(43px,9.2vw,66px);line-height:1.25;letter-spacing:-.045em;margin:22px 0 22px;max-width:100%}
+  .home h1 span{padding-left:12px;margin-top:.04em;line-height:1.27;letter-spacing:-.025em}
+  .home-desc{font-size:12px;line-height:1.95;max-width:340px}
+  .home-actions{margin-top:25px;gap:18px;flex-wrap:wrap}
+  .primary-link{font-size:12px}
+  .home-note{font-size:8px}
+  .page-title{font-size:clamp(42px,8.8vw,64px);line-height:1.2;letter-spacing:-.04em}
+  .page-desc{font-size:12px}
+  .project-bottom h3{font-size:29px}
+  .project-bottom p{font-size:11px}
+  .direction h3{font-size:21px}
+  .direction p{font-size:11px}
+  .profile-lead{font-size:20px;line-height:1.75}
+  .profile-section-title h2{font-size:21px}
+  .timeline-item p{font-size:11px}
+  .education p{font-size:11px}
+  .profile-contact h2{font-size:21px}
+  .pager-center{grid-template-columns:30px minmax(50px,1fr) 30px}
+  .pager-num{font-size:11px}
+}
+
+
+.profile .page-title .experience-word{font-size:.92em}
+
+/* MARKIDA MONOGRAM / reference-inspired compact outline mark */
+.markida-logo{display:inline-flex;align-items:center;justify-content:flex-start;width:66px;height:44px;color:var(--white);transition:opacity .25s ease,transform .25s ease}
+.markida-logo svg{display:block;width:64px;height:40px;overflow:visible}
+.markida-logo .markida-stroke{fill:none;stroke:#f2eeeb;stroke-width:3.15;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s ease,stroke-width .25s ease}
+.markida-logo:hover{opacity:.82;transform:translateY(-1px)}
+.markida-logo:hover .markida-stroke{stroke:var(--red2);stroke-width:3.4}
+@media(max-width:800px){.markida-logo{width:58px;height:40px}.markida-logo svg{width:56px;height:35px}}
+/* Compact welcome kicker: its overall width visually aligns with the opening words of the hero headline. */
+.home-eyebrow{font-family:var(--mono);font-size:18px;font-weight:400;letter-spacing:.12em;line-height:1.5;color:rgba(242,238,235,.78)}
+@media(max-width:800px){.home-eyebrow{font-size:14px;letter-spacing:.08em;line-height:1.45}}
+
+
+/* BILINGUAL TOP NAV / larger labels and crimson hover feedback */
+.nav{display:flex;align-items:center;gap:36px}
+.nav button{display:inline-flex;align-items:center;gap:7px;padding:12px 0 11px;border:0;background:none;color:rgba(242,238,235,.82);font-family:var(--sans);font-size:16px;font-weight:400;letter-spacing:0;line-height:1.35;white-space:nowrap;cursor:pointer;position:relative;transition:color .24s ease}
+.nav button .nav-en,.nav button .nav-cn{display:inline-block}
+.nav button .nav-sep{color:rgba(242,238,235,.48);font-size:.92em;transition:color .24s ease}
+.nav button:after{content:"";position:absolute;left:0;right:0;bottom:2px;width:0;height:1px;background:var(--red2);transition:width .28s ease}
+.nav button.active{color:var(--white)}
+.nav button.active:after{width:100%}
+.nav button:hover,.nav button:focus-visible{color:var(--red2);outline:none}
+.nav button:hover .nav-sep,.nav button:focus-visible .nav-sep{color:var(--red2)}
+.nav button:hover:after,.nav button:focus-visible:after{width:100%}
+.nav button.active:hover{color:var(--red2)}
+@media(max-width:1125px){.nav{gap:22px}.nav button{font-size:14px;gap:6px}}
+@media(max-width:800px){.nav{gap:10px}.nav button{font-size:11.5px;gap:4px;padding:10px 0}.nav button:after{bottom:1px}}
+
+/* HOME HEADLINE: use bold Hei-style sans for “写下它的声音” */
+.home h1 span{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-weight:800;font-style:normal;font-size:.9em}
+
+
+/* PORTFOLIO PAGE / project-first archive layout inspired by the supplied reference */
+.portfolio{padding-top:104px;padding-bottom:126px;background:radial-gradient(ellipse at 86% 4%,rgba(142,35,46,.2),transparent 32%),linear-gradient(160deg,#0a0809,#110c0d 55%,#080708)}
+.portfolio:before{content:none}
+.portfolio-shell{max-width:1280px}
+.portfolio-hero{min-height:clamp(260px,21.6vw,350px);border:1px solid rgba(242,238,235,.1);border-radius:22px;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 52% 50%,rgba(92,22,31,.48),transparent 34%),linear-gradient(135deg,#211c1c 0%,#171112 53%,#211617 100%);isolation:isolate}
+.portfolio-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 48% 105%,rgba(164,40,52,.25),transparent 42%),linear-gradient(90deg,transparent,rgba(0,0,0,.25),transparent)}
+.portfolio-hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.15;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}
+.portfolio-hero-copy{position:relative;z-index:3;padding:55px 24px 48px}
+.portfolio-hero-kicker{font:10px var(--mono);letter-spacing:.25em;color:#d7a0a2;margin-bottom:19px}
+.portfolio-hero h1{font-size:clamp(34px,4.16vw,68px);font-weight:650;letter-spacing:-.045em;line-height:1.12;margin:0;color:var(--white)}
+.portfolio-hero h1 span{color:var(--red2);font-weight:300;padding:0 .08em}
+.portfolio-hero-copy p{font-size:14px;color:rgba(242,238,235,.7);letter-spacing:.12em;margin:18px 0 0}
+.portfolio-hero-orbit{position:absolute;z-index:0;left:50%;top:50%;width:clamp(190px,20.8vw,330px);height:clamp(190px,20.8vw,330px);border:1px solid rgba(199,71,80,.34);border-radius:50%;transform:translate(-50%,-50%) scaleY(.84);box-shadow:0 0 0 22px rgba(199,71,80,.035),0 0 0 44px rgba(199,71,80,.025)}
+.orbit-two{width:clamp(230px,24.8vw,390px);height:clamp(230px,24.8vw,390px);opacity:.7}
+.orbit-three{width:clamp(270px,28.8vw,450px);height:clamp(270px,28.8vw,450px);opacity:.42}
+.portfolio-hero-glow{position:absolute;z-index:1;left:50%;top:57%;width:clamp(105px,11.2vw,175px);height:clamp(105px,11.2vw,175px);border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 28%,#e0a7a1 0%,#a9464d 30%,#5b2029 68%,#281116 100%);box-shadow:0 0 34px rgba(187,51,62,.4),0 0 90px rgba(151,35,45,.2)}
+.portfolio-hero-index{position:absolute;right:28px;bottom:24px;z-index:3;text-align:right;color:rgba(242,238,235,.43);font:9px/1.6 var(--mono);letter-spacing:.18em}
+.portfolio-hero-index b{display:inline-block;color:#e3b8b4;font-weight:400;margin-left:8px}
+.project-index-section{margin-top:48px}
+.collection-heading{display:flex;align-items:end;justify-content:space-between;gap:36px;margin-bottom:22px}
+.collection-heading h2{margin:12px 0 0;font-size:clamp(30px,3.2vw,46px);font-weight:520;letter-spacing:-.045em;line-height:1.2}
+.collection-heading h2 em{font-family:var(--serif);font-style:normal;font-weight:400;color:#d9c7c4}
+.collection-heading p{max-width:430px;margin:0 0 4px;color:var(--muted);font-size:13px;line-height:1.9}
+.project-index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.project-index-card{min-height:162px;position:relative;isolation:isolate;overflow:hidden;text-align:left;border:1px solid rgba(242,238,235,.13);background:#171011;padding:19px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;cursor:pointer;transition:border-color .25s,transform .3s,background .3s}
+.project-index-card:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.9;transition:transform .6s,opacity .4s}
+.project-index-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,rgba(5,4,5,.12),rgba(5,4,5,.72))}
+.project-index-card:hover{border-color:rgba(199,71,80,.7);transform:translateY(-4px)}
+.project-index-card:hover:before{transform:scale(1.08);opacity:1}
+.index-three:before{background:radial-gradient(ellipse at 18% 70%,rgba(128,43,45,.62),transparent 38%),linear-gradient(145deg,#241619,#0e0b0c 70%)}
+.index-dev:before{background:radial-gradient(ellipse at 76% 80%,rgba(127,66,56,.48),transparent 35%),linear-gradient(125deg,#2a1b18,#100c0c 70%)}
+.index-film:before{background:radial-gradient(ellipse at 75% 20%,rgba(158,83,71,.42),transparent 35%),linear-gradient(135deg,#2a1a1a,#100c0d 70%)}
+.project-index-card .index-number{font:9px var(--mono);letter-spacing:.13em;color:rgba(242,238,235,.62)}
+.project-index-card strong{font-size:clamp(20px,1.6vw,26px);font-weight:560;letter-spacing:-.03em;color:var(--white)}
+.project-index-card .index-meta{font:8px var(--mono);letter-spacing:.11em;color:rgba(242,238,235,.49)}
+.project-index-card i{position:absolute;right:18px;bottom:17px;color:#d88a8d;font-style:normal;font-size:19px;transition:transform .25s}
+.project-index-card:hover i{transform:translate(3px,3px)}
+.project-list-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:62px 0 23px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.project-list-heading h2{font-size:clamp(28px,2.88vw,40px);font-weight:520;letter-spacing:-.045em;margin:10px 0 0}
+.project-list-heading h2 span{font:9px var(--mono);letter-spacing:.13em;color:var(--dim);margin-left:12px;vertical-align:middle}
+.project-list-heading p{max-width:430px;color:var(--muted);font-size:12px;line-height:1.85;margin:0 0 2px}
+.project-groups{display:grid;gap:28px}
+.project-group{padding:24px;border:1px solid rgba(242,238,235,.13);background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.008));scroll-margin-top:100px}
+.project-overview{display:grid;grid-template-columns:minmax(250px,.86fr) minmax(0,1.14fr);gap:28px;align-items:stretch}
+.project-cover{min-height:235px;position:relative;overflow:hidden;isolation:isolate;background:#201416;border:1px solid rgba(242,238,235,.1);background-size:cover;background-position:center;transition:filter .4s}
+.project-cover:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(8,6,7,.08),rgba(8,6,7,.65)),radial-gradient(ellipse at 70% 35%,rgba(171,48,58,.55),transparent 37%)}
+.project-cover:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,4,5,.68),transparent 50%)}
+.cover-three{background-image:radial-gradient(ellipse at 26% 35%,rgba(123,41,51,.58),transparent 35%),linear-gradient(130deg,#171011,#302024 55%,#090809)}
+.cover-dev{background-image:radial-gradient(ellipse at 77% 60%,rgba(155,77,64,.45),transparent 31%),linear-gradient(125deg,#2d201c,#120d0e 66%,#080708)}
+.cover-film{background-image:radial-gradient(ellipse at 45% 30%,rgba(149,49,57,.42),transparent 33%),linear-gradient(135deg,#2a1c1d,#151011 64%,#080708)}
+.cover-lines{position:absolute;inset:-30%;border:1px solid rgba(230,191,181,.18);border-radius:50%;transform:rotate(-24deg) scaleY(.55);box-shadow:0 0 0 28px rgba(199,71,80,.035),0 0 0 60px rgba(199,71,80,.025)}
+.cover-moon{position:absolute;width:110px;height:110px;right:15%;top:16%;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(230,174,157,.8),rgba(166,55,62,.56) 48%,rgba(82,27,34,.12) 75%);filter:blur(.2px);box-shadow:0 0 38px rgba(172,55,65,.18)}
+.cover-mountain{position:absolute;left:-5%;right:-5%;bottom:-3%;height:45%;background:linear-gradient(160deg,transparent 0 20%,rgba(8,6,7,.7) 20% 100%);clip-path:polygon(0 65%,18% 32%,28% 57%,46% 8%,64% 58%,77% 25%,100% 69%,100% 100%,0 100%)}
+.cover-label{position:absolute;left:19px;top:18px;right:19px;display:flex;justify-content:space-between;color:rgba(242,238,235,.65);font:9px var(--mono);letter-spacing:.16em}
+.cover-label b{color:#f0c4bd;font-weight:400}
+.cover-upload{position:absolute;right:16px;bottom:14px;z-index:2;background:rgba(9,8,9,.65);border:1px solid rgba(242,238,235,.3);color:rgba(242,238,235,.82);padding:8px 10px;font-size:10px;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,border-color .2s,color .2s,opacity .25s,transform .25s}
+.cover-upload:hover{background:var(--red);border-color:var(--red2);color:#fff}
+/* Once a custom cover is selected, remove every decorative placeholder layer. */
+.project-cover.has-custom-image{cursor:pointer;background-color:#090809;background-size:cover;background-position:center}
+.project-cover.has-custom-image::before,.project-cover.has-custom-image::after{display:none;content:none}
+.project-cover.has-custom-image .cover-lines,.project-cover.has-custom-image .cover-moon,.project-cover.has-custom-image .cover-mountain,.project-cover.has-custom-image .cover-label{display:none!important}
+.project-cover.has-custom-image .cover-upload{opacity:0;pointer-events:none;transform:translateY(4px)}
+.project-cover.has-custom-image:hover .cover-upload,.project-cover.has-custom-image:focus-within .cover-upload{opacity:1;pointer-events:auto;transform:translateY(0)}
+@media(hover:none){.project-cover.has-custom-image .cover-upload{display:none}}
+.project-cover.has-custom-image:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.project-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 8px 8px 0}
+.project-meta{display:flex;gap:15px;flex-wrap:wrap;color:var(--red2);font:9px var(--mono);letter-spacing:.13em}
+.project-copy h3{font-size:clamp(30px,2.72vw,44px);font-weight:530;letter-spacing:-.04em;margin:18px 0 10px}
+.project-copy p{font-size:13px;line-height:2;color:rgba(242,238,235,.68);max-width:640px;margin:0}
+.project-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.project-tags span{border:1px solid rgba(242,238,235,.15);color:#c8b9b6;padding:6px 10px;font-size:10px}
+.project-track-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;padding:22px 0 14px;margin-top:23px;border-top:1px solid var(--line)}
+.project-track-heading h4{font-size:21px;font-weight:520;margin:7px 0 0;letter-spacing:-.03em}
+.track-count{display:inline-block;margin-left:10px;color:var(--dim);font:9px var(--mono);letter-spacing:.1em;vertical-align:middle}
+.add-track-btn{border:1px solid rgba(199,71,80,.65);background:rgba(165,44,56,.12);color:#e3a4a5;padding:10px 14px;font-size:11px;cursor:pointer;transition:background .2s,color .2s,border .2s}
+.add-track-btn:hover{background:var(--red);color:white;border-color:var(--red2)}
+.project-track-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.track-empty{grid-column:1/-1;min-height:120px;border:1px dashed rgba(242,238,235,.18);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;color:var(--muted);background:rgba(0,0,0,.13)}
+.track-empty>span{font-size:22px;color:var(--red2);margin-bottom:4px}
+.track-empty strong{font-size:13px;font-weight:500;color:#e5d9d6}
+.track-empty p{font-size:11px;line-height:1.7;margin:5px 0 10px;max-width:440px}
+.track-empty button{border:0;border-bottom:1px solid var(--red2);background:transparent;color:#dfa1a3;padding:4px 0;font-size:11px;cursor:pointer}
+.track-card{min-width:0;padding:16px;border:1px solid rgba(242,238,235,.14);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));position:relative}
+.track-card:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),transparent 80%)}
+.track-card-top{display:flex;justify-content:space-between;gap:10px;color:var(--red2);font:8px var(--mono);letter-spacing:.12em}
+.track-card h5{font-size:16px;font-weight:550;margin:15px 0 6px;overflow-wrap:anywhere}
+.track-card p{font-size:11px;line-height:1.75;color:var(--muted);margin:0 0 12px;min-height:0;overflow-wrap:anywhere}
+.track-card audio{display:block;width:100%;height:31px;filter:grayscale(1);margin-top:10px}
+.track-card-tools{display:flex;align-items:center;gap:9px}
+.track-card-tools button{border:0;border-bottom:1px solid rgba(199,71,80,.45);background:transparent;color:#d99a9e;padding:2px 0;font:8px var(--mono);letter-spacing:.04em;cursor:pointer}
+.track-card-tools button:hover{color:#fff;border-color:var(--red2)}
+.track-file-name{display:block;margin-top:8px;color:var(--dim);font:8px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.project-group-last{margin-bottom:14px}
+.portfolio-local-note{margin:22px 0 5px;color:var(--dim);font:9px/1.8 var(--mono);letter-spacing:.03em}
+/* add-track dialog */
+.track-dialog{width:min(560px,calc(100% - 30px));max-width:none;padding:0;border:1px solid rgba(199,71,80,.45);background:#120e0f;color:var(--white);box-shadow:0 25px 100px rgba(0,0,0,.65)}
+.track-dialog::backdrop{background:rgba(0,0,0,.76);backdrop-filter:blur(5px)}
+.track-dialog form{padding:25px}
+.dialog-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:20px}
+.dialog-top h2{font-size:25px;font-weight:520;margin:8px 0 0}
+.dialog-close{border:0;background:transparent;color:var(--muted);font-size:25px;cursor:pointer}
+.track-dialog label{display:block;color:#d6c9c6;font-size:11px;margin:13px 0}
+.track-dialog input,.track-dialog select,.track-dialog textarea{display:block;width:100%;margin-top:7px;padding:11px 12px;border:1px solid rgba(242,238,235,.17);border-radius:0;background:#090809;color:var(--white);font:12px var(--sans);outline:none}
+.track-dialog input:focus,.track-dialog select:focus,.track-dialog textarea:focus{border-color:var(--red2)}
+.track-dialog input[type=file]{font-size:10px;color:var(--muted)}
+.dialog-fields{display:grid;grid-template-columns:.8fr 1.2fr;gap:12px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.dialog-actions button{padding:11px 15px;font-size:11px;cursor:pointer}
+.dialog-cancel{background:transparent;border:1px solid rgba(242,238,235,.2);color:var(--muted)}
+.dialog-submit{background:var(--red);border:1px solid var(--red2);color:white}
+.dialog-submit:hover{background:#bf3b46}
+.dialog-note{font-size:9px;color:var(--dim);line-height:1.6;margin:14px 0 0}
+.dialog-file-help{display:block;color:var(--dim);font-size:9px;line-height:1.6;margin-top:7px;overflow-wrap:anywhere}
+@media(max-width:1250px){.project-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-overview{grid-template-columns:minmax(220px,.9fr) 1.1fr}.project-track-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.portfolio{padding-top:83px;padding-bottom:108px}.portfolio-hero{min-height:235px;border-radius:15px}.portfolio-hero-copy{padding:40px 15px}.portfolio-hero-kicker{font-size:8px;letter-spacing:.16em}.portfolio-hero h1{font-size:clamp(29px,6.4vw,42px)}.portfolio-hero-copy p{font-size:11px;line-height:1.8}.portfolio-hero-index{right:13px;bottom:12px;font-size:7px}.project-index-section{margin-top:32px}.collection-heading{display:block}.collection-heading h2{font-size:30px}.collection-heading p{font-size:11px;margin-top:12px}.project-index-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.project-index-card{min-height:132px;padding:13px}.project-index-card strong{font-size:19px}.project-index-card .index-number{font-size:7px}.project-index-card .index-meta{font-size:7px}.project-list-heading{display:block;margin:42px 0 17px}.project-list-heading h2{font-size:27px}.project-list-heading h2 span{display:block;margin:7px 0 0;font-size:8px}.project-list-heading p{font-size:11px;margin-top:12px}.project-groups{gap:17px}.project-group{padding:13px}.project-overview{grid-template-columns:1fr;gap:17px}.project-cover{min-height:190px}.project-copy{padding:0 2px 5px}.project-meta{font-size:8px}.project-copy h3{font-size:31px;margin:12px 0 8px}.project-copy p{font-size:11px;line-height:1.8}.project-tags{margin-top:12px}.project-tags span{font-size:9px}.project-track-heading{padding-top:17px;margin-top:16px}.project-track-heading h4{font-size:18px}.add-track-btn{font-size:10px;padding:9px 10px}.project-track-grid{grid-template-columns:1fr}.track-empty{min-height:125px}.dialog-fields{grid-template-columns:1fr;gap:0}.track-dialog form{padding:18px}}
+
+.project-index-card:focus-visible,.add-track-btn:focus-visible,.cover-upload:focus-visible,.track-empty button:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.project-group{scroll-margin-top:98px}
+
+/* Portfolio auto-hide drawer navigation: reveal on upward scroll or pointer-at-top */
+.topbar{transition:transform .42s cubic-bezier(.22,.78,.18,1),opacity .28s ease,background .28s ease,box-shadow .28s ease;will-change:transform}
+.topbar.nav-drawer-hidden{transform:translateY(calc(-100% - 12px));opacity:0;pointer-events:none}
+.topbar.nav-drawer-visible{background:rgba(9,8,9,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,0,0,.16)}
+@media(prefers-reduced-motion:reduce){.topbar{transition:none!important}}
+
+
+
+/* MARKIDA / soft moving light layer behind portfolio content */
+.portfolio{
+  isolation:isolate;
+  background-image:
+    radial-gradient(ellipse 46% 32% at 12% 12%,rgba(137,27,41,.13),transparent 72%),
+    radial-gradient(ellipse 42% 34% at 89% 38%,rgba(184,48,58,.09),transparent 72%),
+    linear-gradient(160deg,#0a0809,#110c0d 55%,#080708);
+  background-size:100% 100%,100% 100%,100% 100%;
+}
+/* A soft ambient sheet stays in the viewport while scrolling, but sits below all text and controls. */
+.portfolio:before{
+  content:"";
+  position:sticky;
+  top:10px;
+  display:block;
+  width:calc(100% - 24px);
+  height:calc(80vh - 20px);
+  margin:-94px 12px calc(114px - 80vh);
+  border:0;
+  border-radius:22px;
+  pointer-events:none;
+  z-index:1;
+  opacity:.62;
+  filter:blur(30px);
+  mix-blend-mode:screen;
+  background:
+    radial-gradient(ellipse 38% 30% at 18% 28%,rgba(169,42,54,.36),transparent 76%),
+    radial-gradient(ellipse 34% 32% at 79% 62%,rgba(124,26,39,.31),transparent 75%),
+    radial-gradient(ellipse 26% 22% at 53% 8%,rgba(208,93,91,.17),transparent 78%),
+    linear-gradient(135deg,rgba(165,44,56,.06),transparent 48%,rgba(165,44,56,.08));
+  background-size:135% 135%,145% 145%,125% 125%,100% 100%;
+  background-position:0% 15%,100% 75%,52% 0%,50% 50%;
+  animation:portfolioAmbientGlow 24s ease-in-out infinite alternate;
+}
+@keyframes portfolioAmbientGlow{
+  0%{background-position:0% 15%,100% 75%,52% 0%,50% 50%;opacity:.42;transform:translate3d(-.6%,0,0) scale(1)}
+  50%{background-position:55% 65%,24% 18%,75% 65%,50% 50%;opacity:.7;transform:translate3d(.4%,-.3%,0) scale(1.015)}
+  100%{background-position:100% 35%,0% 95%,20% 35%,50% 50%;opacity:.5;transform:translate3d(0,.3%,0) scale(1)}
+}
+.film-original-actions{display:flex;justify-content:flex-end;margin:18px 0 12px}
+@media(max-width:800px){
+  .portfolio:before{width:calc(100% - 14px);margin:-73px 7px calc(87px - 80vh);height:calc(80vh - 14px);top:7px;border-radius:15px;filter:blur(23px)}
+  .film-original-actions{margin:14px 0 10px}
+}
+@media(prefers-reduced-motion:reduce){.portfolio:before{animation:none!important;transform:none!important}}
+
+
+
+/* MARKIDA / INDUSTRIAL GEOMETRIC MONOGRAM + HOME ACOUSTIC FIELD */
+.logo{gap:13px}
+.markida-logo{width:auto;height:54px;display:inline-flex;align-items:center;justify-content:flex-start;gap:13px;color:var(--white);transition:transform .28s ease,filter .28s ease}
+.markida-logo svg{display:block;width:64px;height:46px;overflow:visible;flex:none}
+.markida-logo .markida-frame{fill:rgba(9,8,9,.12);stroke:rgba(242,238,235,.55);stroke-width:1;stroke-linejoin:bevel;transition:stroke .3s ease,filter .3s ease}
+.markida-logo .markida-stroke{fill:none;stroke:#f2eeeb;stroke-width:3.25;stroke-linecap:square;stroke-linejoin:miter;transition:stroke .3s ease,stroke-width .3s ease}
+.markida-logo .markida-m{stroke-width:3.5}
+.markida-logo .markida-k{stroke-width:3.1}
+.markida-logo .markida-accent{fill:none;stroke:var(--red2);stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter;transition:stroke .3s ease,opacity .3s ease}
+.markida-logo .markida-node{fill:var(--red2);stroke:#090809;stroke-width:.8;transition:fill .3s ease,r .3s ease}
+.markida-logo:hover{transform:translateY(-1px);filter:drop-shadow(0 0 9px rgba(199,71,80,.22))}
+.markida-logo:hover .markida-frame{stroke:var(--red2)}
+.markida-logo:hover .markida-stroke{stroke:#fff;stroke-width:3.8}
+.markida-logo:hover .markida-accent{stroke:#f18a90}
+.markida-logo:hover .markida-node{fill:#ffd1ce}
+.logo-name{display:block;white-space:nowrap;font:11px var(--mono);letter-spacing:.22em;color:rgba(242,238,235,.88)}
+.logo-name small{display:block;margin-top:5px;font:8px var(--mono);letter-spacing:.16em;color:rgba(242,238,235,.42)}
+.markida-logo svg .markida-stroke{stroke-dasharray:100;stroke-dashoffset:0;animation:markidaDraw 1.25s cubic-bezier(.2,.7,.2,1) both}
+.markida-logo svg .markida-frame{stroke-dasharray:220;stroke-dashoffset:0;animation:markidaFrame 1.5s ease both}
+@keyframes markidaDraw{from{stroke-dashoffset:100;opacity:.25}to{stroke-dashoffset:0;opacity:1}}
+@keyframes markidaFrame{from{stroke-dashoffset:220;opacity:.2}to{stroke-dashoffset:0;opacity:1}}
+.home-copy{width:var(--page);max-width:1440px;padding-right:39%;z-index:3}
+.home h1{font-size:clamp(54px,5.2vw,96px);line-height:1.22;letter-spacing:-.052em;max-width:100%;white-space:normal}
+.home h1 span{padding-left:clamp(10px,3.6vw,62px);font-size:.9em;line-height:1.24}
+.home-desc{max-width:500px}
+.home-vertical,.home-soundwave{display:none}
+/* Oversized acoustic field: its centre sits at the right edge so only the left half enters the composition. */
+.home-visual{position:absolute;right:clamp(-950px,-68.8vh,-490px);top:50%;width:clamp(980px,137.6vh,1900px);height:clamp(980px,137.6vh,1900px);transform:translateY(-50%);z-index:1;pointer-events:none;opacity:.54;isolation:isolate;mix-blend-mode:screen;mask-image:radial-gradient(circle at center, #000 44%,rgba(0,0,0,.88) 65%,transparent 82%);animation:giantFieldDrift 22s ease-in-out infinite alternate}
+.home-visual:before{content:"";position:absolute;inset:12%;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(139,26,39,.20),rgba(90,17,26,.08) 42%,transparent 70%);filter:blur(58px);animation:fieldAmbientBreath 12s ease-in-out infinite alternate}
+.sound-field-inner{position:relative;width:100%;height:100%;transform:translate3d(var(--field-x,0px),var(--field-y,0px),0);transition:transform .6s ease-out}
+.sound-field-svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 0 22px rgba(128,30,41,.1))}
+.field-orbit{transform-origin:310px 310px;transform-box:view-box}
+.orbit-a{animation:fieldRotate 54s linear infinite}
+.orbit-b{animation:fieldRotateReverse 71s linear infinite}
+.field-ticks-wrap{transform-origin:310px 310px;transform-box:view-box;animation:fieldRotate 110s linear infinite}
+.field-tick{stroke:#d9c7c4;stroke-opacity:.33;stroke-width:1}
+.field-tick.major{stroke:#c74750;stroke-opacity:.78;stroke-width:1.6}
+.field-pulse{transform-origin:310px 310px;transform-box:view-box;animation:fieldPulse 5.6s ease-in-out infinite}
+.field-pulse.pulse-two{animation-delay:2.8s;animation-duration:6.8s}
+.field-bar{fill:#d9c7c4;fill-opacity:.75;transform-box:fill-box;transform-origin:center;animation:barBreath 2.8s ease-in-out infinite alternate;animation-delay:var(--bar-delay,0s)}
+.field-bar.accent{fill:#c74750;fill-opacity:.85}
+.field-halo{animation:fieldHalo 7s ease-in-out infinite alternate}
+.field-caption{position:absolute;left:17%;right:17%;display:flex;justify-content:space-between;color:rgba(242,238,235,.47);font:8px var(--mono);letter-spacing:.2em}
+.field-caption span{color:rgba(199,71,80,.8)}
+.field-caption-top{top:15%}.field-caption-bottom{bottom:15%;justify-content:center;color:rgba(242,238,235,.36);letter-spacing:.28em}
+@keyframes fieldRotate{to{transform:rotate(360deg)}}
+@keyframes fieldRotateReverse{to{transform:rotate(-360deg)}}
+@keyframes fieldPulse{0%,100%{opacity:.2;transform:scale(.94)}50%{opacity:.7;transform:scale(1.06)}}
+@keyframes barBreath{0%{transform:scaleY(.56);opacity:.42}100%{transform:scaleY(1.12);opacity:.92}}
+@keyframes fieldHalo{0%{opacity:.12}100%{opacity:.42}}
+@keyframes giantFieldDrift{0%{transform:translate3d(0,-50%,0) scale(1)}100%{transform:translate3d(-1.1%,-49%,0) scale(1.025)}}
+@keyframes fieldAmbientBreath{0%{opacity:.42;transform:scale(.92)}100%{opacity:.8;transform:scale(1.08)}}
+.home-specialties{position:absolute;right:6.5%;bottom:10.2%;width:min(420px,28vw);z-index:3;border-top:1px solid rgba(242,238,235,.18);padding-top:11px}
+.spec-heading{display:flex;justify-content:space-between;color:rgba(242,238,235,.38);font:8px var(--mono);letter-spacing:.16em;margin-bottom:13px}
+.spec-heading span:last-child{color:rgba(199,71,80,.75)}
+.spec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.spec-grid>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.spec-grid b{font:10px var(--mono);color:var(--red2);font-weight:400}
+.spec-grid span{font:8px var(--mono);letter-spacing:.09em;color:rgba(242,238,235,.68);white-space:nowrap}
+@media(max-width:1375px){
+ .home-copy{padding-right:35%}
+ .home-actions{flex-wrap:wrap;gap:14px 22px}
+ .home-note{max-width:190px;line-height:1.7}
+ .home h1{font-size:clamp(50px,4.88vw,78px)}
+ .home-visual{right:clamp(-820px,-68.8vh,-480px);width:clamp(960px,137.6vh,1640px);height:clamp(960px,137.6vh,1640px);opacity:.42}
+ .home-specialties{right:4%;width:27.2vw;bottom:9%}
+ .logo-name small{font-size:7px}
+}
+@media(max-width:950px){
+ .topbar{grid-template-columns:auto 1fr}
+ .markida-logo{height:45px;gap:8px}
+ .markida-logo svg{width:48px;height:36px}
+ .logo-name{font-size:9px;letter-spacing:.16em}
+ .logo-name small{display:none}
+ .home-copy{padding-right:0;padding-bottom:20%;}
+ .home h1{font-size:clamp(46px,7.36vw,72px);line-height:1.22;max-width:100%}
+ .home-visual{width:116vw;height:116vw;min-width:0;min-height:0;max-width:none;max-height:none;right:-58vw;top:50%;bottom:auto;transform:translateY(-50%);opacity:.23;mask-image:radial-gradient(circle at center,#000 48%,rgba(0,0,0,.8) 68%,transparent 84%)}
+ .home-specialties{right:20px;bottom:9%;width:min(390px,50.4vw);opacity:.78}
+ .spec-heading{font-size:7px}.spec-grid{gap:6px}.spec-grid span{font-size:7px;letter-spacing:.04em}
+ .home-visual .field-caption{font-size:7px}
+}
+@media(max-width:600px){
+ .logo-name{display:none}
+ .markida-logo svg{width:52px;height:38px}
+ .home-copy{padding-bottom:34%}
+ .home h1{font-size:clamp(42px,8.4vw,58px)}
+ .home-desc{max-width:310px;font-size:11px}
+ .home-specialties{right:19px;bottom:9.5%;width:calc(100% - 38px)}
+ .home-visual{width:126.4vw;height:126.4vw;right:-63.2vw;top:51%;bottom:auto;opacity:.18}
+ .spec-grid span{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .markida-logo svg .markida-stroke,.markida-logo svg .markida-frame,.field-orbit,.field-ticks-wrap,.field-pulse,.field-bar,.field-halo,.home-visual,.home-visual:before{animation:none!important}
+ .sound-field-inner{transition:none!important}
+}
+
+
+
+/* V10.3 — minimal black/burgundy home + shared continuous ambient layer */
+.home{
+  background:
+    radial-gradient(ellipse 58% 76% at 83% 48%,rgba(112,20,34,.28),transparent 72%),
+    linear-gradient(112deg,#080708 0%,#0c080a 38%,#160a0e 72%,#090809 100%);
+}
+.home:before{
+  background:linear-gradient(90deg,rgba(5,4,5,.18) 0%,rgba(5,4,5,.04) 56%,rgba(5,4,5,.16) 100%);
+}
+.home:after{
+  background:
+    radial-gradient(ellipse 42% 55% at 78% 34%,rgba(166,34,49,.19),transparent 74%),
+    radial-gradient(ellipse 28% 38% at 56% 92%,rgba(82,17,28,.12),transparent 78%);
+}
+.home-art{display:none!important}
+
+/* One continuous ambient canvas is shared by Portfolio and About.
+   Its light field remains mounted during page crossfades, avoiding phase jumps. */
+.deck-track{background:#090809}
+.ambient-field{
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(ellipse 48% 44% at 82% 14%,rgba(126,27,40,.16),transparent 74%),
+    radial-gradient(ellipse 42% 48% at 8% 78%,rgba(83,20,31,.12),transparent 76%),
+    linear-gradient(145deg,#090809 0%,#100a0c 52%,#090809 100%);
+}
+.ambient-field:before,.ambient-field:after{
+  content:"";position:absolute;border-radius:50%;filter:blur(72px);mix-blend-mode:screen;
+  will-change:transform,opacity;pointer-events:none;
+}
+.ambient-field:before{
+  width:min(62.4vw,1100px);height:min(62.4vw,1100px);right:-20%;top:-30%;
+  background:radial-gradient(circle,rgba(155,37,51,.19) 0%,rgba(110,24,37,.10) 34%,transparent 70%);
+  opacity:.72;animation:ambientDriftOne 29s ease-in-out infinite alternate;
+}
+.ambient-field:after{
+  width:min(57.6vw,980px);height:min(57.6vw,980px);left:-27%;bottom:-40%;
+  background:radial-gradient(circle,rgba(119,27,42,.16) 0%,rgba(79,17,29,.08) 38%,transparent 72%);
+  opacity:.62;animation:ambientDriftTwo 35s ease-in-out infinite alternate;
+}
+@keyframes ambientDriftOne{
+  0%{transform:translate3d(0,0,0) scale(.96);opacity:.54}
+  100%{transform:translate3d(-5%,7%,0) scale(1.08);opacity:.82}
+}
+@keyframes ambientDriftTwo{
+  0%{transform:translate3d(0,0,0) scale(1.04);opacity:.48}
+  100%{transform:translate3d(7%,-6%,0) scale(.94);opacity:.72}
+}
+/* Transparent page surfaces reveal the same ambient layer underneath. */
+.portfolio,.profile{background:transparent!important;background-image:none!important}
+/* Replace the old sticky portfolio-only glow sheet with no local light layer. */
+.portfolio:before{content:none!important;display:none!important}
+/* Keep the crossfade calm and let the outgoing page finish before resetting its scroll. */
+.page{
+  transition:opacity .98s cubic-bezier(.2,.72,.22,1),visibility 0s linear .98s;
+}
+.page.is-active{
+  transition:opacity .98s cubic-bezier(.2,.72,.22,1),visibility 0s linear 0s;
+}
+.page-shell{transition:transform .98s cubic-bezier(.2,.72,.22,1)}
+.page:not(.is-active) .page-shell{transform:translateY(7px)}
+.page.is-active .page-shell{transform:translateY(0)}
+@media(max-width:950px){
+  .ambient-field:before{width:88vw;height:88vw;right:-42%;top:-12%;filter:blur(56px)}
+  .ambient-field:after{width:80vw;height:80vw;left:-44%;bottom:-22%;filter:blur(54px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ambient-field:before,.ambient-field:after{animation:none!important}
+  .page,.page.is-active,.page-shell{transition:none!important}
+  .page:not(.is-active) .page-shell,.page.is-active .page-shell{transform:none!important}
+}
+
+
+
+/* V10.4 — viewport-safe home headline: keep the two designed lines intact at 100% zoom. */
+.home-copy{
+  container-type:inline-size;
+  min-width:0;
+}
+.home h1{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  white-space:normal;
+  overflow:visible;
+  font-size:clamp(40px,4.96vw,96px);
+  line-height:1.16;
+  letter-spacing:-.052em;
+}
+.home h1 .home-title-line{
+  display:block;
+  width:max-content;
+  max-width:100%;
+  white-space:nowrap;
+  word-break:keep-all;
+  overflow-wrap:normal;
+}
+.home h1 .home-title-line-primary{
+  padding:0;
+  margin:0;
+  color:var(--white);
+  font:inherit;
+  letter-spacing:-.052em;
+  line-height:1.18;
+}
+.home h1 .home-title-line-secondary{
+  padding-left:clamp(10px,3.6vw,62px);
+  margin-top:.035em;
+  color:#d9c7c4;
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:.9em;
+  font-weight:800;
+  font-style:normal;
+  line-height:1.2;
+  letter-spacing:-.025em;
+}
+/* Container-relative sizing keeps both title lines inside the actual left text column,
+   independent of browser zoom and wide-screen dimensions. */
+@supports (font-size:1cqw){
+  .home h1{font-size:clamp(40px,10.7cqw,96px)}
+}
+@media(max-width:950px){
+  .home h1{font-size:clamp(40px,10.7cqw,72px);line-height:1.2}
+  .home h1 .home-title-line-secondary{padding-left:12px;font-size:.9em}
+}
+@media(max-width:600px){
+  .home h1{font-size:clamp(36px,10.7cqw,54px)}
+  .home h1 .home-title-line-secondary{padding-left:10px}
+}
+@media(prefers-reduced-motion:reduce){.home h1 .home-title-line{transition:none!important}}
+
+
+
+/* V10.5 — restore the original layered ambient glow + recover headline scale */
+/* The earliest light treatment used several wide, diffused burgundy fields drifting
+   behind the content. Keep that look on the shared canvas so Portfolio/About crossfade
+   without restarting or popping the glow. */
+.ambient-field{
+  position:absolute;
+  inset:-3.5%;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+  background-image:
+    radial-gradient(ellipse 38% 30% at 18% 28%,rgba(169,42,54,.34),transparent 76%),
+    radial-gradient(ellipse 34% 32% at 79% 62%,rgba(124,26,39,.29),transparent 75%),
+    radial-gradient(ellipse 26% 22% at 53% 8%,rgba(208,93,91,.16),transparent 78%),
+    linear-gradient(135deg,rgba(165,44,56,.07),transparent 48%,rgba(165,44,56,.09));
+  background-size:135% 135%,145% 145%,125% 125%,100% 100%;
+  background-position:0% 15%,100% 75%,52% 0%,50% 50%;
+  opacity:.62;
+  animation:markidaOriginalGlow 24s ease-in-out infinite alternate;
+}
+.ambient-field:before,.ambient-field:after{content:none!important;display:none!important}
+@keyframes markidaOriginalGlow{
+  0%{background-position:0% 15%,100% 75%,52% 0%,50% 50%;opacity:.48;transform:translate3d(-.45%,0,0) scale(1)}
+  50%{background-position:55% 65%,24% 18%,75% 65%,50% 50%;opacity:.74;transform:translate3d(.35%,-.25%,0) scale(1.012)}
+  100%{background-position:100% 35%,0% 95%,20% 35%,50% 50%;opacity:.55;transform:translate3d(0,.25%,0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.ambient-field{animation:none!important;transform:none!important}}
+
+/* Restore a more generous homepage type scale while sizing it against the actual
+   left text column, rather than shrinking the entire heading to force a wrap. */
+.home-copy{max-width:1600px;padding-right:39%}
+.home-eyebrow{font-size:12px;letter-spacing:.18em;line-height:1.5}
+.home h1{font-size:clamp(52px,4.8vw,118px);line-height:1.16;letter-spacing:-.05em;margin:30px 0 28px}
+@supports(font-size:1cqw){.home h1{font-size:clamp(52px,11.6cqw,118px)}}
+.home h1 .home-title-line-primary{letter-spacing:-.05em;line-height:1.16}
+.home h1 .home-title-line-secondary{font-size:.9em;line-height:1.2;letter-spacing:-.025em}
+.home-desc{max-width:520px;font-size:15px;line-height:2.05}
+.primary-link{font-size:15px;gap:18px}
+.home-note{font-size:10px;letter-spacing:.13em}
+.home-specialties{width:min(440px,28.8vw)}
+.spec-heading{font-size:9px;margin-bottom:14px}
+.spec-grid b{font-size:11px}
+.spec-grid span{font-size:9px;letter-spacing:.075em}
+@media(max-width:1375px){
+  .home-copy{max-width:1440px;padding-right:35%}
+  .home h1{font-size:clamp(52px,4.8vw,92px)}
+  @supports(font-size:1cqw){.home h1{font-size:clamp(52px,11.6cqw,92px)}}
+  .home-desc{font-size:14px;max-width:450px}
+  .home-specialties{width:27.2vw}
+  .spec-grid span{font-size:8px}
+}
+@media(max-width:950px){
+  .home-copy{max-width:none;padding-right:0}
+  .home-eyebrow{font-size:11px}
+  .home h1{font-size:clamp(46px,7.84vw,72px);line-height:1.2}
+  @supports(font-size:1cqw){.home h1{font-size:clamp(46px,10.7cqw,72px)}}
+  .home-desc{font-size:13px;max-width:380px}
+  .home-specialties{width:min(390px,50.4vw)}
+  .spec-heading{font-size:7px}.spec-grid b{font-size:9px}.spec-grid span{font-size:7px}
+}
+@media(max-width:600px){
+  .home h1{font-size:clamp(42px,8.4vw,58px)}
+  @supports(font-size:1cqw){.home h1{font-size:clamp(42px,10.5cqw,58px)}}
+  .home-desc{font-size:12px}
+}
+
+
+
+/* V10.6 — consistent 1700px content frame on wide screens.
+   Backgrounds, ambient lighting and the full-screen page deck remain viewport-wide. */
+.page-shell,
+.home-copy,
+.portfolio-shell {
+  max-width: 1700px;
+}
+
+
+/* V10.7 — reproduce the previous 125% browser-zoom appearance at 100%.
+   The site layout runs in an 80%-size viewport and is visually enlarged 1.25x.
+   vw/vh units and responsive breakpoints are compensated above to preserve the
+   same effective layout. The visible content max width remains about 1700px. */
+.site-scale{
+  position:fixed;
+  top:0;
+  left:0;
+  width:80vw;
+  height:80vh;
+  overflow:hidden;
+  transform:scale(1.25);
+  transform-origin:top left;
+  isolation:isolate;
+}
+.page-shell,.home-copy,.portfolio-shell{max-width:1360px}
+.track-dialog{zoom:1.25}
+@media(max-width:800px){.track-dialog{width:calc(80vw - 24px)}}
+
+
+/* V10.8 — enlarge the left homepage copy by two CSS pixels without changing layout. */
+.home-eyebrow{font-size:14px}
+.home h1{font-size:calc(clamp(52px,4.8vw,118px) + 2px)}
+@supports(font-size:1cqw){.home h1{font-size:calc(clamp(52px,11.6cqw,118px) + 2px)}}
+.home-desc{font-size:17px}
+.primary-link{font-size:17px}
+.home-note{font-size:12px}
+@media(max-width:1375px){
+  .home h1{font-size:calc(clamp(52px,4.8vw,92px) + 2px)}
+  @supports(font-size:1cqw){.home h1{font-size:calc(clamp(52px,11.6cqw,92px) + 2px)}}
+  .home-desc{font-size:16px}
+}
+@media(max-width:950px){
+  .home-eyebrow{font-size:13px}
+  .home h1{font-size:calc(clamp(46px,7.84vw,72px) + 2px)}
+  @supports(font-size:1cqw){.home h1{font-size:calc(clamp(46px,10.7cqw,72px) + 2px)}}
+  .home-desc{font-size:15px}
+}
+@media(max-width:600px){
+  .home h1{font-size:calc(clamp(42px,8.4vw,58px) + 2px)}
+  @supports(font-size:1cqw){.home h1{font-size:calc(clamp(42px,10.5cqw,58px) + 2px)}}
+  .home-desc{font-size:14px}
+}
+
+
+
+/* V10.9 — editable project descriptions and simplified Film & Original section */
+.project-description-control{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:680px}
+.project-description-control p{font-size:13px;line-height:2;color:rgba(242,238,235,.68);max-width:640px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.project-description-control p[hidden]{display:none}
+.project-description-edit{border:0;border-bottom:1px solid rgba(199,71,80,.55);background:transparent;color:#d99a9e;padding:4px 0 5px;font:9px var(--mono);letter-spacing:.08em;cursor:pointer;transition:color .2s,border-color .2s}
+.project-description-edit:hover,.project-description-edit:focus-visible{color:#fff;border-color:var(--red2)}
+.project-description-edit:focus-visible{outline:1px solid var(--red2);outline-offset:4px}
+.project-description-dialog textarea{min-height:155px;resize:vertical;line-height:1.8}
+@media(max-width:800px){.project-description-control{gap:8px}.project-description-control p{font-size:11px;line-height:1.8}.project-description-edit{font-size:8px}}
+
+
+
+/* ABOUT PAGE V10.11 — unify all profile typography in a Hei-style sans family. */
+.profile, .profile * {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif !important;
+}
+.profile:before {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif !important;
+}
+.profile-lead-copy {
+  max-width: 850px;
+  margin-top: 26px;
+}
+.profile-role-line {
+  margin: 0;
+  color: #ded3d0;
+  font-size: clamp(22px, 2vw, 31px);
+  font-weight: 650;
+  line-height: 1.55;
+  letter-spacing: -.025em;
+}
+.profile-summary-line {
+  margin: 12px 0 0;
+  color: rgba(242, 238, 235, .72);
+  font-size: clamp(16px, 1.2vw, 19px);
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+
+
+/* V10.12 — full-width horizontal recognition section */
+.profile .awards {
+  margin-top: 34px;
+  position: relative;
+  z-index: 1;
+}
+.profile .awards .profile-section-title {
+  margin-bottom: 16px;
+}
+.profile .award-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.profile .award {
+  min-width: 0;
+  min-height: 172px;
+  padding: 19px 21px 20px;
+  border: 1px solid rgba(242, 238, 235, .14);
+  border-top-color: rgba(199, 71, 80, .58);
+  background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008));
+  display: flex;
+  flex-direction: column;
+  transition: border-color .25s ease, background .25s ease, transform .25s ease;
+}
+.profile .award:hover {
+  border-color: rgba(199, 71, 80, .52);
+  background: linear-gradient(145deg, rgba(112,27,37,.16), rgba(255,255,255,.012));
+  transform: translateY(-2px);
+}
+.profile .award time {
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+.profile .award h3 {
+  margin: 12px 0 8px;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.profile .award p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.9;
+  flex: 1;
+}
+@media (max-width: 800px) {
+  .profile .awards { margin-top: 30px; }
+  .profile .award-list { grid-template-columns: 1fr; gap: 10px; }
+  .profile .award { min-height: 0; padding: 16px 17px; }
+  .profile .award h3 { margin-top: 9px; font-size: 15px; }
+  .profile .award p { font-size: 11px; }
+}
+
+/* V10.14 — custom project cover images fully replace placeholder art and labels. */
+</style>
+</head>
+<body>
+<div class="site-scale" id="siteScale">
+<header class="topbar">
+  <a class="logo markida-logo" href="#home" aria-label="Markida · 回到主页" data-go="0">
+    <svg viewBox="0 0 92 62" role="img" aria-label="Markida geometric MK monogram">
+      <path class="markida-frame" d="M12 7H72L84 19V43L72 55H20L8 43V19Z" />
+      <path class="markida-stroke markida-m" d="M21 43V20L36 34L51 20V43" />
+      <path class="markida-stroke markida-k" d="M60 20V43M60 32L75 20M60 32L76 43" />
+      <path class="markida-accent" d="M72 7V14H84M8 43H16M84 29H89" />
+      <circle class="markida-node" cx="46" cy="7" r="2" />
+      <circle class="markida-node" cx="84" cy="43" r="1.7" />
+    </svg>
+    <span class="logo-name">MARKIDA<small>GAME MUSIC / SOUND SYSTEM</small></span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <button class="active" data-go="0" aria-current="page"><span class="nav-en">Home</span><span class="nav-sep">|</span><span class="nav-cn">主页</span></button>
+    <button data-go="1"><span class="nav-en">Portfolio</span><span class="nav-sep">|</span><span class="nav-cn">作品集</span></button>
+    <button data-go="2"><span class="nav-en">About Us</span><span class="nav-sep">|</span><span class="nav-cn">关于我</span></button>
+  </nav>
+  <div class="top-right"><a href="mailto:13120949868@163.com">CONTACT ↗</a></div>
+</header>
+
+<main class="deck" id="deck">
+  <div class="deck-track" id="deckTrack">
+    <div class="ambient-field" aria-hidden="true"></div>
+    <!-- PAGE 01 / HOME -->
+    <section class="page home is-active" id="home" aria-label="主页">
+      <div class="home-copy">
+        <div class="home-eyebrow">WELCOME / 欢迎来到</div>
+        <h1 aria-label="为游戏世界，写下它的声音。"><span class="home-title-line home-title-line-primary">为游戏世界，</span><span class="home-title-line home-title-line-secondary">写下它的声音。</span></h1>
+        <p class="home-desc">专注游戏配乐与音乐设计，以主题、音色与动态叙事构建世界观，让音乐成为游戏体验的一部分。</p>
+        <div class="home-actions"><a class="primary-link" href="#portfolio" data-go="1">探索我的作品 <b>↗</b></a><span class="home-note">COMPOSITION · ORCHESTRATION · IMPLEMENTATION</span></div>
+      </div>
+      <aside class="home-visual" aria-label="动态声场视觉装置">
+        <div class="sound-field-inner">
+          <svg class="sound-field-svg" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="fieldCore" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d58e8e" stop-opacity=".19"/><stop offset=".55" stop-color="#8d2733" stop-opacity=".08"/><stop offset="1" stop-color="#8d2733" stop-opacity="0"/></radialGradient>
+              <linearGradient id="fieldWave" x1="150" y1="0" x2="490" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#9d303a" stop-opacity=".16"/><stop offset=".46" stop-color="#e4c9c5"/><stop offset="1" stop-color="#a93440" stop-opacity=".28"/></linearGradient>
+              <filter id="fieldBlur"><feGaussianBlur stdDeviation="18"/></filter>
+            </defs>
+            <circle cx="310" cy="310" r="170" fill="url(#fieldCore)" />
+            <circle class="field-halo" cx="310" cy="310" r="136" stroke="#9d303a" stroke-opacity=".12" stroke-width="30" filter="url(#fieldBlur)" />
+            <g class="field-orbit orbit-a"><circle cx="310" cy="310" r="246" stroke="#d8c3c0" stroke-opacity=".19" stroke-width=".8" stroke-dasharray="2 8"/><path d="M310 64A246 246 0 0 1 520 182" stroke="#c74750" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/><circle cx="520" cy="182" r="3" fill="#d88c8f"/></g>
+            <g class="field-orbit orbit-b"><circle cx="310" cy="310" r="228" stroke="#d8c3c0" stroke-opacity=".13" stroke-width=".8"/><path d="M82 310A228 228 0 0 1 226 95" stroke="#c74750" stroke-opacity=".48" stroke-width="1.1" stroke-linecap="round"/><circle cx="226" cy="95" r="2.5" fill="#c74750"/></g>
+            <g class="field-ticks-wrap"><line class="field-tick major" x1="310.0" y1="100.0" x2="310.0" y2="86.0" /><line class="field-tick" x1="330.6" y1="101.0" x2="331.0" y2="97.0" /><line class="field-tick" x1="351.0" y1="104.0" x2="351.7" y2="100.1" /><line class="field-tick" x1="371.0" y1="109.0" x2="372.1" y2="105.2" /><line class="field-tick" x1="390.4" y1="116.0" x2="393.4" y2="108.6" /><line class="field-tick" x1="409.0" y1="124.8" x2="410.9" y2="121.3" /><line class="field-tick" x1="426.7" y1="135.4" x2="428.9" y2="132.1" /><line class="field-tick" x1="443.2" y1="147.7" x2="445.8" y2="144.6" /><line class="field-tick major" x1="458.5" y1="161.5" x2="468.4" y2="151.6" /><line class="field-tick" x1="472.3" y1="176.8" x2="475.4" y2="174.2" /><line class="field-tick" x1="484.6" y1="193.3" x2="487.9" y2="191.1" /><line class="field-tick" x1="495.2" y1="211.0" x2="498.7" y2="209.1" /><line class="field-tick" x1="504.0" y1="229.6" x2="511.4" y2="226.6" /><line class="field-tick" x1="511.0" y1="249.0" x2="514.8" y2="247.9" /><line class="field-tick" x1="516.0" y1="269.0" x2="519.9" y2="268.3" /><line class="field-tick" x1="519.0" y1="289.4" x2="523.0" y2="289.0" /><line class="field-tick major" x1="520.0" y1="310.0" x2="534.0" y2="310.0" /><line class="field-tick" x1="519.0" y1="330.6" x2="523.0" y2="331.0" /><line class="field-tick" x1="516.0" y1="351.0" x2="519.9" y2="351.7" /><line class="field-tick" x1="511.0" y1="371.0" x2="514.8" y2="372.1" /><line class="field-tick" x1="504.0" y1="390.4" x2="511.4" y2="393.4" /><line class="field-tick" x1="495.2" y1="409.0" x2="498.7" y2="410.9" /><line class="field-tick" x1="484.6" y1="426.7" x2="487.9" y2="428.9" /><line class="field-tick" x1="472.3" y1="443.2" x2="475.4" y2="445.8" /><line class="field-tick major" x1="458.5" y1="458.5" x2="468.4" y2="468.4" /><line class="field-tick" x1="443.2" y1="472.3" x2="445.8" y2="475.4" /><line class="field-tick" x1="426.7" y1="484.6" x2="428.9" y2="487.9" /><line class="field-tick" x1="409.0" y1="495.2" x2="410.9" y2="498.7" /><line class="field-tick" x1="390.4" y1="504.0" x2="393.4" y2="511.4" /><line class="field-tick" x1="371.0" y1="511.0" x2="372.1" y2="514.8" /><line class="field-tick" x1="351.0" y1="516.0" x2="351.7" y2="519.9" /><line class="field-tick" x1="330.6" y1="519.0" x2="331.0" y2="523.0" /><line class="field-tick major" x1="310.0" y1="520.0" x2="310.0" y2="534.0" /><line class="field-tick" x1="289.4" y1="519.0" x2="289.0" y2="523.0" /><line class="field-tick" x1="269.0" y1="516.0" x2="268.3" y2="519.9" /><line class="field-tick" x1="249.0" y1="511.0" x2="247.9" y2="514.8" /><line class="field-tick" x1="229.6" y1="504.0" x2="226.6" y2="511.4" /><line class="field-tick" x1="211.0" y1="495.2" x2="209.1" y2="498.7" /><line class="field-tick" x1="193.3" y1="484.6" x2="191.1" y2="487.9" /><line class="field-tick" x1="176.8" y1="472.3" x2="174.2" y2="475.4" /><line class="field-tick major" x1="161.5" y1="458.5" x2="151.6" y2="468.4" /><line class="field-tick" x1="147.7" y1="443.2" x2="144.6" y2="445.8" /><line class="field-tick" x1="135.4" y1="426.7" x2="132.1" y2="428.9" /><line class="field-tick" x1="124.8" y1="409.0" x2="121.3" y2="410.9" /><line class="field-tick" x1="116.0" y1="390.4" x2="108.6" y2="393.4" /><line class="field-tick" x1="109.0" y1="371.0" x2="105.2" y2="372.1" /><line class="field-tick" x1="104.0" y1="351.0" x2="100.1" y2="351.7" /><line class="field-tick" x1="101.0" y1="330.6" x2="97.0" y2="331.0" /><line class="field-tick major" x1="100.0" y1="310.0" x2="86.0" y2="310.0" /><line class="field-tick" x1="101.0" y1="289.4" x2="97.0" y2="289.0" /><line class="field-tick" x1="104.0" y1="269.0" x2="100.1" y2="268.3" /><line class="field-tick" x1="109.0" y1="249.0" x2="105.2" y2="247.9" /><line class="field-tick" x1="116.0" y1="229.6" x2="108.6" y2="226.6" /><line class="field-tick" x1="124.8" y1="211.0" x2="121.3" y2="209.1" /><line class="field-tick" x1="135.4" y1="193.3" x2="132.1" y2="191.1" /><line class="field-tick" x1="147.7" y1="176.8" x2="144.6" y2="174.2" /><line class="field-tick major" x1="161.5" y1="161.5" x2="151.6" y2="151.6" /><line class="field-tick" x1="176.8" y1="147.7" x2="174.2" y2="144.6" /><line class="field-tick" x1="193.3" y1="135.4" x2="191.1" y2="132.1" /><line class="field-tick" x1="211.0" y1="124.8" x2="209.1" y2="121.3" /><line class="field-tick" x1="229.6" y1="116.0" x2="226.6" y2="108.6" /><line class="field-tick" x1="249.0" y1="109.0" x2="247.9" y2="105.2" /><line class="field-tick" x1="269.0" y1="104.0" x2="268.3" y2="100.1" /><line class="field-tick" x1="289.4" y1="101.0" x2="289.0" y2="97.0" /></g>
+            <circle cx="310" cy="310" r="184" stroke="#e5d5d1" stroke-opacity=".12" stroke-width=".7" stroke-dasharray="1 7"/>
+            <circle class="field-pulse" cx="310" cy="310" r="126" stroke="#c74750" stroke-opacity=".42" stroke-width="1"/>
+            <circle class="field-pulse pulse-two" cx="310" cy="310" r="150" stroke="#d9c7c4" stroke-opacity=".2" stroke-width=".7"/>
+            <g class="field-wave-bars"><rect class="field-bar" x="170.0" y="290.3" width="2.5" height="39.4" rx="1.25" style="--bar-delay:-0.00s" /><rect class="field-bar" x="175.8" y="285.7" width="2.5" height="48.5" rx="1.25" style="--bar-delay:-0.13s" /><rect class="field-bar" x="181.7" y="281.6" width="2.5" height="56.8" rx="1.25" style="--bar-delay:-0.26s" /><rect class="field-bar accent" x="187.6" y="278.3" width="2.5" height="63.4" rx="1.25" style="--bar-delay:-0.39s" /><rect class="field-bar accent" x="193.4" y="276.1" width="2.5" height="67.8" rx="1.25" style="--bar-delay:-0.52s" /><rect class="field-bar accent" x="199.2" y="275.2" width="2.5" height="69.7" rx="1.25" style="--bar-delay:-0.65s" /><rect class="field-bar" x="205.1" y="275.5" width="2.5" height="68.9" rx="1.25" style="--bar-delay:-0.78s" /><rect class="field-bar" x="210.9" y="277.2" width="2.5" height="65.6" rx="1.25" style="--bar-delay:-0.91s" /><rect class="field-bar" x="216.8" y="280.0" width="2.5" height="60.0" rx="1.25" style="--bar-delay:-1.04s" /><rect class="field-bar" x="222.7" y="283.6" width="2.5" height="52.7" rx="1.25" style="--bar-delay:-1.17s" /><rect class="field-bar" x="228.5" y="287.8" width="2.5" height="44.3" rx="1.25" style="--bar-delay:-1.30s" /><rect class="field-bar" x="234.3" y="285.6" width="2.5" height="48.7" rx="1.25" style="--bar-delay:-1.43s" /><rect class="field-bar" x="240.2" y="282.8" width="2.5" height="54.3" rx="1.25" style="--bar-delay:-1.56s" /><rect class="field-bar" x="246.1" y="280.8" width="2.5" height="58.4" rx="1.25" style="--bar-delay:-0.00s" /><rect class="field-bar" x="251.9" y="279.8" width="2.5" height="60.4" rx="1.25" style="--bar-delay:-0.13s" /><rect class="field-bar" x="257.8" y="280.0" width="2.5" height="60.1" rx="1.25" style="--bar-delay:-0.26s" /><rect class="field-bar" x="263.6" y="281.4" width="2.5" height="57.2" rx="1.25" style="--bar-delay:-0.39s" /><rect class="field-bar" x="269.4" y="284.0" width="2.5" height="51.9" rx="1.25" style="--bar-delay:-0.52s" /><rect class="field-bar" x="275.3" y="287.7" width="2.5" height="44.5" rx="1.25" style="--bar-delay:-0.65s" /><rect class="field-bar" x="281.1" y="292.2" width="2.5" height="35.5" rx="1.25" style="--bar-delay:-0.78s" /><rect class="field-bar" x="287.0" y="296.0" width="2.5" height="28.0" rx="1.25" style="--bar-delay:-0.91s" /><rect class="field-bar accent" x="292.9" y="293.0" width="2.5" height="34.0" rx="1.25" style="--bar-delay:-1.04s" /><rect class="field-bar accent" x="298.7" y="288.3" width="2.5" height="43.5" rx="1.25" style="--bar-delay:-1.17s" /><rect class="field-bar accent" x="304.5" y="284.2" width="2.5" height="51.7" rx="1.25" style="--bar-delay:-1.30s" /><rect class="field-bar accent" x="310.4" y="281.0" width="2.5" height="58.0" rx="1.25" style="--bar-delay:-1.43s" /><rect class="field-bar" x="316.2" y="279.0" width="2.5" height="62.0" rx="1.25" style="--bar-delay:-1.56s" /><rect class="field-bar" x="322.1" y="278.3" width="2.5" height="63.4" rx="1.25" style="--bar-delay:-0.00s" /><rect class="field-bar" x="327.9" y="278.8" width="2.5" height="62.3" rx="1.25" style="--bar-delay:-0.13s" /><rect class="field-bar" x="333.8" y="280.5" width="2.5" height="59.0" rx="1.25" style="--bar-delay:-0.26s" /><rect class="field-bar" x="339.6" y="283.1" width="2.5" height="53.7" rx="1.25" style="--bar-delay:-0.39s" /><rect class="field-bar" x="345.5" y="286.4" width="2.5" height="47.2" rx="1.25" style="--bar-delay:-0.52s" /><rect class="field-bar" x="351.4" y="285.3" width="2.5" height="49.3" rx="1.25" style="--bar-delay:-0.65s" /><rect class="field-bar" x="357.2" y="281.6" width="2.5" height="56.9" rx="1.25" style="--bar-delay:-0.78s" /><rect class="field-bar" x="363.0" y="278.5" width="2.5" height="63.0" rx="1.25" style="--bar-delay:-0.91s" /><rect class="field-bar" x="368.9" y="276.4" width="2.5" height="67.2" rx="1.25" style="--bar-delay:-1.04s" /><rect class="field-bar" x="374.8" y="275.5" width="2.5" height="68.9" rx="1.25" style="--bar-delay:-1.17s" /><rect class="field-bar" x="380.6" y="276.0" width="2.5" height="68.0" rx="1.25" style="--bar-delay:-1.30s" /><rect class="field-bar" x="386.4" y="277.8" width="2.5" height="64.5" rx="1.25" style="--bar-delay:-1.43s" /><rect class="field-bar" x="392.3" y="280.7" width="2.5" height="58.6" rx="1.25" style="--bar-delay:-1.56s" /><rect class="field-bar" x="398.1" y="284.6" width="2.5" height="50.8" rx="1.25" style="--bar-delay:-0.00s" /><rect class="field-bar" x="404.0" y="289.1" width="2.5" height="41.7" rx="1.25" style="--bar-delay:-0.13s" /><rect class="field-bar" x="409.9" y="290.4" width="2.5" height="39.2" rx="1.25" style="--bar-delay:-0.26s" /><rect class="field-bar" x="415.7" y="287.8" width="2.5" height="44.4" rx="1.25" style="--bar-delay:-0.39s" /><rect class="field-bar accent" x="421.5" y="285.8" width="2.5" height="48.4" rx="1.25" style="--bar-delay:-0.52s" /><rect class="field-bar accent" x="427.4" y="284.6" width="2.5" height="50.7" rx="1.25" style="--bar-delay:-0.65s" /><rect class="field-bar accent" x="433.2" y="284.6" width="2.5" height="50.9" rx="1.25" style="--bar-delay:-0.78s" /><rect class="field-bar" x="439.1" y="284.9" width="2.5" height="50.2" rx="1.25" style="--bar-delay:-0.91s" /><rect class="field-bar" x="444.9" y="284.7" width="2.5" height="50.5" rx="1.25" style="--bar-delay:-1.04s" /><rect class="field-bar" x="450.8" y="285.7" width="2.5" height="48.7" rx="1.25" style="--bar-delay:-1.17s" /></g>
+            <path d="M146 310H474" stroke="#d8c5c2" stroke-opacity=".22" stroke-width=".7" stroke-dasharray="2 7"/>
+            <circle cx="310" cy="310" r="5" fill="#d9c7c4" fill-opacity=".82"/>
+            <circle cx="310" cy="310" r="12" stroke="#c74750" stroke-opacity=".7" stroke-width="1"/>
+            <path d="M310 76V90M310 530V544M76 310H90M530 310H544" stroke="#d9c7c4" stroke-opacity=".48" stroke-width="1"/>
+            <path d="M310 105V124M310 496V515M105 310H124M496 310H515" stroke="#c74750" stroke-opacity=".65" stroke-width="1.2"/>
+          </svg>
+          <div class="field-caption field-caption-top">ACOUSTIC FIELD <span>MK—001</span></div>
+          <div class="field-caption field-caption-bottom">SIGNAL / FORM / MOTION</div>
+        </div>
+      </aside>
+      <aside class="home-specialties" aria-label="专业方向">
+        <div class="spec-heading"><span>MARKIDA / CREATIVE SYSTEM</span><span>01—03</span></div>
+        <div class="spec-grid">
+          <div><b>01</b><span>COMPOSITION</span></div>
+          <div><b>02</b><span>ORCHESTRATION</span></div>
+          <div><b>03</b><span>IMPLEMENTATION</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PAGE 02 / PORTFOLIO -->
+    <section class="page portfolio" id="portfolio" aria-label="作品集">
+      <div class="page-shell portfolio-shell">
+        <header class="portfolio-hero">
+          <div class="portfolio-hero-orbit orbit-one"></div>
+          <div class="portfolio-hero-orbit orbit-two"></div>
+          <div class="portfolio-hero-orbit orbit-three"></div>
+          <div class="portfolio-hero-glow"></div>
+          <div class="portfolio-hero-copy">
+            <div class="portfolio-hero-kicker">MARKIDA / GAME MUSIC PORTFOLIO</div>
+            <h1>PORTFOLIO <span>|</span> 作品集</h1>
+            <p>以声音构建世界，让每一段旋律拥有自己的位置。</p>
+          </div>
+          <div class="portfolio-hero-index">SELECTED<br>WORKS <b>02</b></div>
+        </header>
+
+        <section class="project-index-section" aria-labelledby="projectIndexTitle">
+          <div class="collection-heading">
+            <div>
+              <div class="page-kicker">PROJECT COLLECTION / 01—03</div>
+              <h2 id="projectIndexTitle">音乐作品</h2>
+            </div>
+            <p>项目为单位整理的音乐内容，每个项目下收录多首作品。</p>
+          </div>
+          <div class="project-index-grid">
+            <button class="project-index-card index-three" type="button" data-scroll-project="project-three-kingdoms">
+              <span class="index-number">01 / GAME PROJECT</span><strong>战意三国</strong><span class="index-meta">GAME SCORE - PROJECT MUSIC</span><i>↘</i>
+            </button>
+            <button class="project-index-card index-dev" type="button" data-scroll-project="project-in-development">
+              <span class="index-number">02 / GAME PROJECT</span><strong>CONQ - 不屈王冠</strong><span class="index-meta">GAME SCORE - PROJECT MUSIC</span><i>↘</i>
+            </button>
+            <button class="project-index-card index-film" type="button" data-scroll-project="project-film-original">
+              <span class="index-number">03 / FILM & ORIGINAL</span><strong>影视与原创</strong><span class="index-meta">FILM SCORE · ORIGINAL MUSIC</span><i>↘</i>
+            </button>
+          </div>
+        </section>
+
+        <div class="project-list-heading">
+          <div><span class="mono red">PROJECT ARCHIVE</span><h2>项目与作品 <span>PROJECTS / TRACKS</span></h2></div>
+        </div>
+
+        <div class="project-groups">
+
+          <article class="project-group" id="project-three-kingdoms">
+            <div class="project-overview">
+              <div class="project-cover cover-three" id="cover-three-kingdoms">
+                <div class="cover-lines"></div><div class="cover-moon"></div><div class="cover-mountain"></div>
+                <div class="cover-label"><span>GAME SOUNDTRACK</span><b>01</b></div>
+                <button class="cover-upload" type="button" data-cover-for="image-three-kingdoms">＋ 添加项目背景图</button>
+                <input class="file-hidden" type="file" id="image-three-kingdoms" accept="image/*">
+              </div>
+              <div class="project-copy">
+                <div class="project-meta"><span>GAME PROJECT / 01</span><span>THREE KINGDOMS</span></div>
+                <h3>战意三国</h3>
+                <div class="project-description-control"><p data-project-description="three-kingdoms">参与项目音乐与音频内容制作，结合玩法和关卡需求推进音乐设计，与策划协作完成音乐在游戏内的呈现。</p><button class="project-description-edit" type="button" data-edit-description="three-kingdoms">编辑项目说明 ↗</button></div>
+                <div class="project-tags"><span>游戏配乐</span><span>音乐设计</span><span>音频风格制作</span></div>
+              </div>
+            </div>
+            <div class="project-track-heading"><div><span class="mono red">WORKS IN THIS PROJECT</span><h4>项目作品 <small class="track-count" data-track-count="three-kingdoms">0 TRACKS</small></h4></div><button class="add-track-btn" type="button" data-add-track="three-kingdoms">＋ 添加作品</button></div>
+            <div class="project-track-grid" id="tracks-three-kingdoms"><div class="track-empty"><span>＋</span><strong>为战意三国添加第一首作品</strong><p>同一项目下可以收录多首独立配乐，按曲目分别试听和管理。</p><button type="button" data-add-track="three-kingdoms">添加作品</button></div></div>
+          </article>
+
+          <article class="project-group" id="project-in-development">
+            <div class="project-overview">
+              <div class="project-cover cover-dev" id="cover-in-development">
+                <div class="cover-lines"></div><div class="cover-moon"></div><div class="cover-mountain"></div>
+                <div class="cover-label"><span>CONQ · GAME SOUNDTRACK</span><b>02</b></div>
+                <button class="cover-upload" type="button" data-cover-for="image-in-development">＋ 添加项目背景图</button>
+                <input class="file-hidden" type="file" id="image-in-development" accept="image/*">
+              </div>
+              <div class="project-copy">
+                <div class="project-meta"><span>CONQ / 02</span><span>GAME PROJECT</span></div>
+                <h3>CONQ - 不屈王冠</h3>
+                <div class="project-description-control"><p data-project-description="in-development">CONQ 项目音乐作品展示。可在此整理项目配乐、公开音乐片段与创作说明，并根据项目内容持续补充作品。</p><button class="project-description-edit" type="button" data-edit-description="in-development">编辑项目说明 ↗</button></div>
+                <div class="project-tags"><span>游戏配乐</span><span>音乐设计</span><span>音频风格制作</span></div>
+              </div>
+            </div>
+            <div class="project-track-heading"><div><span class="mono red">WORKS IN THIS PROJECT</span><h4>项目作品 <small class="track-count" data-track-count="in-development">0 TRACKS</small></h4></div><button class="add-track-btn" type="button" data-add-track="in-development">＋ 添加作品</button></div>
+            <div class="project-track-grid" id="tracks-in-development"><div class="track-empty"><span>＋</span><strong>为 CONQ - 不屈王冠添加第一首作品</strong><p>可按作品用途整理多首配乐，并分别添加曲名、创作说明和试听音频。</p><button type="button" data-add-track="in-development">添加作品</button></div></div>
+          </article>
+
+          <article class="project-group project-group-last" id="project-film-original">
+            <div class="project-overview">
+              <div class="project-cover cover-film" id="cover-film-original">
+                <div class="cover-lines"></div><div class="cover-moon"></div><div class="cover-mountain"></div>
+                <div class="cover-label"><span>FILM & ORIGINAL MUSIC</span><b>03</b></div>
+                <button class="cover-upload" type="button" data-cover-for="image-film-original">＋ 添加项目背景图</button>
+                <input class="file-hidden" type="file" id="image-film-original" accept="image/*">
+              </div>
+              <div class="project-copy">
+                <div class="project-meta"><span>FILM & ORIGINAL / 03</span><span>SELECTED WORKS</span></div>
+                <h3>影视与原创音乐</h3>
+                <div class="project-description-control"><p data-project-description="film-original">收录电影配乐与原创音乐作品，可按单曲补充试听、创作说明和制作信息。</p><button class="project-description-edit" type="button" data-edit-description="film-original">编辑项目说明 ↗</button></div>
+                <div class="project-tags"><span>影视配乐</span><span>原创作曲</span><span>编曲与混音</span></div>
+              </div>
+            </div>
+            <div class="film-original-actions"><button class="add-track-btn" type="button" data-add-track="film-original">＋ 添加作品</button></div>
+            <div class="project-track-grid" id="tracks-film-original"></div>
+          </article>
+        </div>
+        <p class="portfolio-local-note">NOTE / 项目背景图、作品信息与试听音频保存在当前浏览器的本地数据库中，刷新后仍会保留。建议使用文件夹内的「start-local-site.bat」打开，并始终使用同一浏览器和地址；清理网站数据或更换设备不会自动同步。正式发布前，请确认展示素材具有公开展示权限。</p>
+      </div>
+    </section>
+
+    <!-- PAGE 03 / PROFILE -->
+    <section class="page profile" id="about" aria-label="个人页面">
+      <div class="page-shell">
+        <div class="page-kicker">ABOUT THE COMPOSER / 03</div>
+        <div class="profile-intro"><div><h1 class="page-title">个人 <em><span class="experience-word">经历</span>。</em></h1><div class="profile-lead-copy"><p class="profile-role-line">游戏配乐师 / 音频设计师 / 作曲助理</p><p class="profile-summary-line">关注音乐叙事，塑造游戏情绪与场景氛围。</p></div></div><div class="profile-side"><strong>许家榕 / XU JIARONG</strong>GAME MUSIC COMPOSER<br>AUDIO DESIGNER<br>COMPOSER ASSISTANT<br>上海音乐学院 · 音乐设计与制作</div></div>
+        <div class="profile-stats"><div class="profile-stat"><strong>2025.09</strong><span>加入游戏音频制作<br>不鸣科技（杭州）</span></div><div class="profile-stat"><strong>4 STAGES</strong><span>创作 / 中间件 / 引擎 / 协作<br>音乐制作与实现</span></div><div class="profile-stat"><strong>3 AWARDS</strong><span>代表性音乐与影像荣誉<br>2022 — 2026</span></div></div>
+        <div class="profile-columns">
+          <div><div class="profile-section-title"><h2>工作经历</h2><span>EXPERIENCE / 2023 — NOW</span></div><div class="timeline">
+            <article class="timeline-item"><div class="timeline-head"><h3>不鸣科技（杭州）有限公司</h3><time>2025.09 — 2026.11</time></div><div class="timeline-role">音频设计师 / 游戏</div><p>参与《战意》《战意三国》及其他在研项目的音乐音频内容制作，负责战斗关卡、待机、环境与 PV 配乐；设计 Wwise 音乐段落和状态切换，并接入游戏引擎，与策划、关卡协作完成落地。</p></article>
+            <article class="timeline-item"><div class="timeline-head"><h3>上海极豆科技有限公司</h3><time>2025.03 — 2026.09</time></div><div class="timeline-role">AI 算法实习生 / 智能驾驶音乐生成</div><p>参与智能座舱交互式音乐应用，负责音效与音乐设计，基于 Unity 与 Wwise 构建模拟驾驶测试环境和音乐交互；项目入选上海音乐学院创新创业孵化基地。</p></article>
+            <article class="timeline-item"><div class="timeline-head"><h3>上海清晨录音棚</h3><time>2023.06 — 2023.09</time></div><div class="timeline-role">录音师</div><p>参与歌曲录音与混音工作，具备录音、混音完整流程经验，熟悉音频效果器与母带处理工具。</p></article>
+          </div></div>
+          <div><div class="profile-section-title"><h2>软件与专业技能</h2><span>TOOLS / WORKFLOW</span></div><div class="skill-groups"><div class="skill-group"><h3>MUSIC PRODUCTION</h3><div class="pills"><span>Cubase</span><span>Reaper</span><span>Pro Tools</span><span>Logic Pro</span></div></div><div class="skill-group"><h3>AUDIO MIDDLEWARE</h3><div class="pills"><span>Wwise</span><span>FMOD</span></div></div><div class="skill-group"><h3>ENGINE & IMPLEMENTATION</h3><div class="pills"><span>Unity</span><span>CHAOS 自研游戏引擎</span></div></div><div class="skill-group"><h3>WORKING METHODS</h3><div class="pills"><span>AI 辅助音乐规划</span><span>音频工程搭建</span><span>音乐交互设计</span><span>跨团队协作</span></div></div></div>
+
+          </div>
+        </div>
+        <div class="awards">
+          <div class="profile-section-title"><h2>创作荣誉</h2><span>SELECTED RECOGNITION</span></div>
+          <div class="award-list">
+            <article class="award"><time>2026 / FILM MUSIC</time><h3>《晚酌与仪式》</h3><p>参与实验长片配乐写作；作品入围第 37 届赫罗娜国际电影节剧情片单元，音乐获 2026 墨西哥电影“猎手奖”最佳原创音乐及编曲奖。</p></article>
+            <article class="award"><time>2025 / DIGITAL MUSIC</time><h3>《道·合》</h3><p>作为作曲、编曲、混音参与原创音乐制作，获中国好创意暨全国数字艺术设计大赛数字音乐赛道全国一等奖。</p></article>
+            <article class="award"><time>2022 / ORIGINAL SONG</time><h3>《光》</h3><p>获“上海之春”国际音乐节校园原创歌曲征集金奖。</p></article>
+          </div>
+        </div>
+        <div class="profile-contact"><div><h2>建立联系 / LET'S COLLABORATE</h2><p>欢迎交流游戏配乐、音乐设计与声音交互相关的合作。</p></div><div class="contact-actions"><a href="mailto:13120949868@163.com">EMAIL ↗</a><a href="tel:13120949868">PHONE ↗</a><button type="button" id="copyEmail">复制邮箱</button></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="track-dialog" id="trackDialog" aria-labelledby="trackDialogTitle">
+  <form id="trackForm">
+    <div class="dialog-top"><div><span class="mono red" id="trackDialogEyebrow">ADD TO PROJECT</span><h2 id="trackDialogTitle">添加一首作品</h2></div><button class="dialog-close" type="button" id="closeTrackDialog" aria-label="关闭">×</button></div>
+    <label>作品名称<input id="trackTitle" name="title" type="text" placeholder="例如：战斗关卡音乐" required maxlength="60"></label>
+    <div class="dialog-fields"><label>作品类型<select id="trackType" name="type"><option>战斗音乐</option><option>待机音乐</option><option>环境音乐</option><option>PV 配乐</option><option>主题音乐</option><option>影视配乐</option><option>原创音乐</option><option>其他</option></select></label><label>试听音频<input id="trackAudio" name="audio" type="file" accept="audio/*"><small class="dialog-file-help" id="trackAudioHelp">添加作品时必须选择音频文件。</small></label></div>
+    <label>作品说明（选填）<textarea id="trackNote" name="note" rows="3" placeholder="简要说明创作内容、编制或设计思路"></textarea></label>
+    <div class="dialog-actions"><button type="button" class="dialog-cancel" id="cancelTrackDialog">取消</button><button type="submit" class="dialog-submit" id="trackSubmitButton">添加到项目 ↗</button></div>
+    <p class="dialog-note">作品信息和音频会保存在当前浏览器的本地数据库中。编辑时不选择新音频，将保留原有文件；重新选择则替换音频。</p>
+  </form>
+</dialog>
+
+<dialog class="track-dialog project-description-dialog" id="projectDescriptionDialog" aria-labelledby="projectDescriptionDialogTitle">
+  <form id="projectDescriptionForm">
+    <div class="dialog-top"><div><span class="mono red">PROJECT DESCRIPTION / EDIT</span><h2 id="projectDescriptionDialogTitle">编辑项目说明</h2></div><button class="dialog-close" type="button" id="closeProjectDescriptionDialog" aria-label="关闭">×</button></div>
+    <label>项目详细说明<textarea id="projectDescriptionInput" name="description" rows="7" maxlength="1000" placeholder="填写项目背景、内容定位、音乐风格，以及你在项目中的具体工作内容。"></textarea></label>
+    <div class="dialog-actions"><button type="button" class="dialog-cancel" id="cancelProjectDescription">取消</button><button type="submit" class="dialog-submit">保存项目说明 ↗</button></div>
+    <p class="dialog-note">说明内容保存在当前浏览器中（本地存储）。更换设备或清理浏览器数据后不会自动同步。</p>
+  </form>
+</dialog>
+
+<div class="pager" aria-label="页面切换">
+  <button id="prevPage" aria-label="上一页" disabled>←</button>
+  <div class="pager-center"><span class="pager-num" id="currentPage">01</span><div class="pager-track"><div class="pager-fill" id="pagerFill"></div></div><span class="pager-num muted">03</span></div>
+  <button id="nextPage" aria-label="下一页">→</button>
+  <span class="pager-caption">PAGE NAVIGATION / 01—03</span>
+</div>
+
+<script>
+(() => {
+  // IndexedDB stores project cover images and track metadata/audio blobs locally.
+  const portfolioDbName = 'MarkidaPortfolioLocalDB';
+  const portfolioDbVersion = 1;
+  const portfolioDbReady = new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) {
+      reject(new Error('当前浏览器不支持 IndexedDB，无法启用本地持久化存储。'));
+      return;
+    }
+    const request = indexedDB.open(portfolioDbName, portfolioDbVersion);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains('projectCovers')) db.createObjectStore('projectCovers', { keyPath: 'projectId' });
+      if (!db.objectStoreNames.contains('tracks')) db.createObjectStore('tracks', { keyPath: 'id' });
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('无法打开本地作品数据库。'));
+    request.onblocked = () => reject(new Error('本地作品数据库正在被其他页面占用，请关闭重复打开的网站页面后重试。'));
+  });
+
+  function dbRequest(storeName, mode, action) {
+    return portfolioDbReady.then(db => new Promise((resolve, reject) => {
+      let tx;
+      let result;
+      try {
+        tx = db.transaction(storeName, mode);
+        const request = action(tx.objectStore(storeName));
+        request.onsuccess = () => { result = request.result; };
+        request.onerror = () => reject(request.error || new Error('本地数据读写失败。'));
+        tx.oncomplete = () => resolve(result);
+        tx.onerror = () => reject(tx.error || new Error('本地数据事务失败。'));
+        tx.onabort = () => reject(tx.error || new Error('本地数据事务已中止。'));
+      } catch (error) { reject(error); }
+    }));
+  }
+  const dbGet = (store, key) => dbRequest(store, 'readonly', objectStore => objectStore.get(key));
+  const dbGetAll = store => dbRequest(store, 'readonly', objectStore => objectStore.getAll());
+  const dbPut = (store, value) => dbRequest(store, 'readwrite', objectStore => objectStore.put(value));
+  const dbDelete = (store, key) => dbRequest(store, 'readwrite', objectStore => objectStore.delete(key));
+  const activeObjectUrls = new Set();
+  function createLocalObjectUrl(blob) {
+    const url = URL.createObjectURL(blob);
+    activeObjectUrls.add(url);
+    return url;
+  }
+  function revokeLocalObjectUrl(url) {
+    if (url && activeObjectUrls.has(url)) {
+      URL.revokeObjectURL(url);
+      activeObjectUrls.delete(url);
+    }
+  }
+  window.addEventListener('beforeunload', () => {
+    activeObjectUrls.forEach(url => URL.revokeObjectURL(url));
+    activeObjectUrls.clear();
+  });
+
+  const pageNodes = [...document.querySelectorAll('.page')];
+  pageNodes.forEach(page => page.addEventListener('transitionend', event => {
+    if (event.propertyName !== 'opacity' || page.classList.contains('is-active')) return;
+    page.scrollTop = 0;
+    page.style.zIndex = '0';
+  }));
+  const navButtons = [...document.querySelectorAll('.nav [data-go]')];
+  const current = document.getElementById('currentPage');
+  const fill = document.getElementById('pagerFill');
+  const prev = document.getElementById('prevPage');
+  const next = document.getElementById('nextPage');
+  let active = -1;
+  const clamp = n => Math.max(0, Math.min(pageNodes.length - 1, n));
+  function goTo(index, options = {}) {
+    const nextIndex = clamp(index);
+    if (nextIndex === active) return;
+    const previous = active;
+    active = nextIndex;
+    if (active !== 1) setNavDrawer(false);
+    if (active === 1 && portfolioPage.scrollTop <= 12) setNavDrawer(false);
+    previousPortfolioScroll = portfolioPage.scrollTop;
+    navButtons.forEach((btn, i) => {
+      const selected = i === active;
+      btn.classList.toggle('active', selected);
+      if (selected) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+    });
+    current.textContent = String(active + 1).padStart(2, '0');
+    fill.style.width = `${((active + 1) / pageNodes.length) * 100}%`;
+    prev.disabled = active === 0;
+    next.disabled = active === pageNodes.length - 1;
+    pageNodes.forEach((page, i) => {
+      const selected = i === active;
+      page.classList.toggle('is-active', selected);
+      page.style.zIndex = selected ? '2' : (i === previous ? '1' : '0');
+      page.setAttribute('aria-hidden', selected ? 'false' : 'true');
+    });
+    if (!options.noHash) history.replaceState(null, '', ['#home','#portfolio','#about'][active]);
+  }
+
+  // On the Portfolio page, tuck the global navigation away while scrolling down.
+  // It slides back like a drawer when scrolling up or moving the pointer to the top edge.
+  const portfolioPage = document.getElementById('portfolio');
+  const topbar = document.querySelector('.topbar');
+  let previousPortfolioScroll = portfolioPage.scrollTop;
+  let navDrawerHidden = false;
+  const setNavDrawer = hidden => {
+    navDrawerHidden = hidden;
+    topbar.classList.toggle('nav-drawer-hidden', hidden);
+    topbar.classList.toggle('nav-drawer-visible', !hidden && portfolioPage.scrollTop > 8);
+    topbar.inert = hidden;
+    if (hidden && topbar.contains(document.activeElement)) document.activeElement.blur();
+  };
+  portfolioPage.addEventListener('scroll', () => {
+    const currentScroll = portfolioPage.scrollTop;
+    const delta = currentScroll - previousPortfolioScroll;
+    if (currentScroll <= 12) {
+      setNavDrawer(false);
+    } else if (delta > 4 && currentScroll > 72) {
+      setNavDrawer(true);
+    } else if (delta < -4) {
+      setNavDrawer(false);
+    }
+    previousPortfolioScroll = currentScroll;
+  }, { passive: true });
+  window.addEventListener('pointermove', event => {
+    if (active === 1 && event.clientY <= 18 && navDrawerHidden) setNavDrawer(false);
+  }, { passive: true });
+  document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => {
+    e.preventDefault(); goTo(Number(el.dataset.go));
+  }));
+  prev.addEventListener('click', () => goTo(active - 1));
+  next.addEventListener('click', () => goTo(active + 1));
+  window.addEventListener('keydown', e => {
+    if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goTo(active + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(active - 1); }
+    if (e.key === 'Home') goTo(0);
+    if (e.key === 'End') goTo(pageNodes.length - 1);
+  });
+  // Touch swipe between main pages; vertical scrolling inside each page remains native.
+  let touchX = 0, touchY = 0;
+  document.getElementById('deck').addEventListener('touchstart', e => { touchX=e.changedTouches[0].clientX; touchY=e.changedTouches[0].clientY; }, {passive:true});
+  document.getElementById('deck').addEventListener('touchend', e => {
+    const dx=e.changedTouches[0].clientX-touchX, dy=e.changedTouches[0].clientY-touchY;
+    if (Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.25) goTo(active+(dx<0?1:-1));
+  }, {passive:true});
+  const hashIndex = {'#home':0,'#portfolio':1,'#about':2};
+  goTo(hashIndex[location.hash] ?? 0, {noHash:true});
+  // Subtle pointer parallax for the acoustic-field visual on the home page.
+  const homePage = document.getElementById('home');
+  const soundField = homePage.querySelector('.sound-field-inner');
+  homePage.addEventListener('pointermove', event => {
+    if (!soundField || event.pointerType === 'touch') return;
+    const rect = homePage.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    soundField.style.setProperty('--field-x', `${(x * 9).toFixed(1)}px`);
+    soundField.style.setProperty('--field-y', `${(y * 9).toFixed(1)}px`);
+  }, { passive: true });
+  homePage.addEventListener('pointerleave', () => {
+    if (!soundField) return;
+    soundField.style.setProperty('--field-x', '0px');
+    soundField.style.setProperty('--field-y', '0px');
+  });
+
+  // Persistent project covers: saving the image blob to IndexedDB keeps it after refresh/restart.
+  const projectCoverButtons = new Map();
+  function applyProjectCover(projectId, blob) {
+    const cover = document.getElementById(`cover-${projectId}`);
+    const button = projectCoverButtons.get(projectId) || cover?.querySelector('.cover-upload');
+    if (!cover || !blob) return;
+    const oldUrl = cover.dataset.objectUrl;
+    revokeLocalObjectUrl(oldUrl);
+    const url = createLocalObjectUrl(blob);
+    cover.dataset.objectUrl = url;
+    cover.style.backgroundImage = `url("${url}")`;
+    cover.classList.add('has-custom-image');
+    cover.setAttribute('role', 'button');
+    cover.setAttribute('tabindex', '0');
+    cover.setAttribute('aria-label', '项目背景图，点击或按回车键更换');
+    if (button) {
+      button.textContent = '更换背景图';
+      button.setAttribute('aria-label', '更换项目背景图');
+    }
+  }
+  document.querySelectorAll('[data-cover-for]').forEach(button => {
+    const input = document.getElementById(button.dataset.coverFor);
+    const cover = button.closest('.project-cover');
+    if (!input || !cover) return;
+    const projectId = cover.id.replace(/^cover-/, '');
+    projectCoverButtons.set(projectId, button);
+
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      input.click();
+    });
+    cover.addEventListener('click', event => {
+      if (!cover.classList.contains('has-custom-image')) return;
+      if (event.target.closest('.cover-upload')) return;
+      input.click();
+    });
+    cover.addEventListener('keydown', event => {
+      if (!cover.classList.contains('has-custom-image')) return;
+      if (event.target.closest('.cover-upload')) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        input.click();
+      }
+    });
+    input.addEventListener('change', async () => {
+      const file = input.files?.[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      try {
+        await dbPut('projectCovers', {
+          projectId,
+          blob: file,
+          fileName: file.name,
+          mimeType: file.type,
+          updatedAt: Date.now()
+        });
+        applyProjectCover(projectId, file);
+      } catch (error) {
+        console.error('项目背景图保存失败：', error);
+        alert(`背景图没有保存成功：${error.message || '本地存储空间可能不足。'}\n请尝试使用较小的图片，或检查浏览器网站数据存储权限。`);
+      } finally {
+        input.value = '';
+      }
+    });
+  });
+
+  // Track manager: add, edit, replace audio, delete, and restore all records from IndexedDB.
+  const trackDialog = document.getElementById('trackDialog');
+  const trackForm = document.getElementById('trackForm');
+  const trackTitle = document.getElementById('trackTitle');
+  const trackType = document.getElementById('trackType');
+  const trackAudio = document.getElementById('trackAudio');
+  const trackNote = document.getElementById('trackNote');
+  const trackAudioHelp = document.getElementById('trackAudioHelp');
+  const trackDialogEyebrow = document.getElementById('trackDialogEyebrow');
+  const trackDialogTitle = document.getElementById('trackDialogTitle');
+  const trackSubmitButton = document.getElementById('trackSubmitButton');
+  let selectedProject = '';
+  let editingTrackId = null;
+  let editingTrackRecord = null;
+  const projectNames = {
+    'three-kingdoms': '战意三国',
+    'in-development': 'CONQ - 不屈王冠',
+    'film-original': '影视与原创音乐'
+  };
+  const trackGridIds = Object.keys(projectNames);
+
+  function makeTrackId() {
+    return (window.crypto && typeof crypto.randomUUID === 'function')
+      ? crypto.randomUUID()
+      : `track-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  }
+
+  function makeEmptyTrackState(projectId) {
+    if (projectId === 'film-original') return null;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'track-empty';
+    const symbol = document.createElement('span'); symbol.textContent = '＋';
+    const title = document.createElement('strong'); title.textContent = `为 ${projectNames[projectId] || '项目'} 添加第一首作品`;
+    const description = document.createElement('p'); description.textContent = '同一项目下可以收录多首独立作品，按曲目分别试听和管理。';
+    const button = document.createElement('button'); button.type = 'button'; button.dataset.addTrack = projectId; button.textContent = '添加作品';
+    wrapper.append(symbol, title, description, button);
+    return wrapper;
+  }
+
+  function updateTrackCount(projectId, count) {
+    const node = document.querySelector(`[data-track-count="${projectId}"]`);
+    if (node) node.textContent = projectId === 'film-original' ? `${count} WORKS` : `${count} TRACKS`;
+  }
+
+  async function renderProjectTracks(projectId) {
+    const grid = document.getElementById(`tracks-${projectId}`);
+    if (!grid) return;
+    grid.querySelectorAll('audio').forEach(audio => revokeLocalObjectUrl(audio.dataset.objectUrl));
+    const all = await dbGetAll('tracks');
+    const records = all.filter(item => item.projectId === projectId).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    grid.replaceChildren();
+    records.forEach((record, index) => {
+      const card = document.createElement('article');
+      card.className = 'track-card';
+      card.dataset.trackId = record.id;
+
+      const top = document.createElement('div'); top.className = 'track-card-top';
+      const category = document.createElement('span'); category.textContent = (record.type || '其他').toUpperCase();
+      const right = document.createElement('div'); right.className = 'track-card-tools';
+      const number = document.createElement('span'); number.textContent = String(index + 1).padStart(2, '0');
+      const edit = document.createElement('button'); edit.type = 'button'; edit.dataset.editTrack = record.id; edit.textContent = '编辑';
+      const remove = document.createElement('button'); remove.type = 'button'; remove.dataset.deleteTrack = record.id; remove.textContent = '删除';
+      right.append(number, edit, remove);
+      top.append(category, right);
+
+      const heading = document.createElement('h5'); heading.textContent = record.title || '未命名作品';
+      const note = document.createElement('p'); note.textContent = record.note || '';
+      if (!note.textContent) note.style.display = 'none';
+      const audio = document.createElement('audio'); audio.controls = true; audio.preload = 'metadata';
+      if (record.audioBlob) {
+        const audioUrl = createLocalObjectUrl(record.audioBlob);
+        audio.src = audioUrl;
+        audio.dataset.objectUrl = audioUrl;
+      } else {
+        audio.hidden = true;
+      }
+      const filename = document.createElement('span'); filename.className = 'track-file-name';
+      filename.textContent = record.audioFileName || '未附加音频文件';
+      card.append(top, heading, note, audio, filename);
+      grid.append(card);
+    });
+    if (!records.length) {
+      const emptyState = makeEmptyTrackState(projectId);
+      if (emptyState) grid.append(emptyState);
+    }
+    updateTrackCount(projectId, records.length);
+  }
+
+  function openTrackDialog(projectId, record = null) {
+    selectedProject = projectId;
+    editingTrackRecord = record;
+    editingTrackId = record?.id || null;
+    trackForm.reset();
+    trackTitle.value = record?.title || '';
+    trackType.value = record?.type || '战斗音乐';
+    trackNote.value = record?.note || '';
+    trackAudio.required = !record;
+    trackDialogEyebrow.textContent = record ? 'EDIT WORK / UPDATE DETAILS' : 'ADD TO PROJECT';
+    trackDialogTitle.textContent = record ? '编辑作品' : '添加一首作品';
+    trackSubmitButton.textContent = record ? '保存修改 ↗' : '添加到项目 ↗';
+    trackAudioHelp.textContent = record
+      ? `当前音频：${record.audioFileName || '未附加音频'}。留空会保留原音频；选择新文件会替换。`
+      : '添加作品时必须选择音频文件。';
+    trackDialog.showModal();
+    window.setTimeout(() => trackTitle.focus(), 40);
+  }
+
+  document.querySelectorAll('.project-track-heading [data-add-track], .film-original-actions [data-add-track]').forEach(button => {
+    button.addEventListener('click', () => openTrackDialog(button.dataset.addTrack));
+  });
+  trackGridIds.forEach(projectId => {
+    const grid = document.getElementById(`tracks-${projectId}`);
+    if (!grid) return;
+    grid.addEventListener('click', async event => {
+      const addButton = event.target.closest('[data-add-track]');
+      const editButton = event.target.closest('[data-edit-track]');
+      const deleteButton = event.target.closest('[data-delete-track]');
+      if (addButton) {
+        openTrackDialog(addButton.dataset.addTrack);
+        return;
+      }
+      if (editButton) {
+        try {
+          const record = await dbGet('tracks', editButton.dataset.editTrack);
+          if (record) openTrackDialog(record.projectId, record);
+        } catch (error) { alert(`无法读取作品信息：${error.message || '未知错误'}`); }
+        return;
+      }
+      if (deleteButton) {
+        const recordId = deleteButton.dataset.deleteTrack;
+        try {
+          const record = await dbGet('tracks', recordId);
+          if (!record) return;
+          if (!confirm(`确定删除作品「${record.title}」及其试听音频吗？此操作无法撤销。`)) return;
+          await dbDelete('tracks', recordId);
+          await renderProjectTracks(projectId);
+        } catch (error) { alert(`删除作品失败：${error.message || '未知错误'}`); }
+      }
+    });
+  });
+
+  document.getElementById('closeTrackDialog').addEventListener('click', () => trackDialog.close());
+  document.getElementById('cancelTrackDialog').addEventListener('click', () => trackDialog.close());
+  trackDialog.addEventListener('click', event => { if (event.target === trackDialog) trackDialog.close(); });
+  trackForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const title = trackTitle.value.trim();
+    const file = trackAudio.files?.[0] || null;
+    if (!title) return;
+    if (file && !file.type.startsWith('audio/')) {
+      alert('请选择有效的音频文件。');
+      return;
+    }
+    if (!editingTrackId && !file) {
+      alert('添加作品时需要选择试听音频。');
+      return;
+    }
+    try {
+      const now = Date.now();
+      const existing = editingTrackId ? await dbGet('tracks', editingTrackId) : null;
+      const base = existing || {
+        id: makeTrackId(),
+        projectId: selectedProject,
+        createdAt: now,
+        audioBlob: null,
+        audioFileName: '',
+        audioMimeType: ''
+      };
+      const updated = {
+        ...base,
+        projectId: selectedProject,
+        title,
+        type: trackType.value,
+        note: trackNote.value.trim(),
+        updatedAt: now
+      };
+      if (file) {
+        updated.audioBlob = file;
+        updated.audioFileName = file.name;
+        updated.audioMimeType = file.type;
+      }
+      if (!updated.audioBlob) {
+        alert('这首作品还没有试听音频，请选择一个音频文件。');
+        return;
+      }
+      await dbPut('tracks', updated);
+      await renderProjectTracks(selectedProject);
+      trackDialog.close();
+      editingTrackId = null;
+      editingTrackRecord = null;
+    } catch (error) {
+      console.error('作品保存失败：', error);
+      alert(`作品没有保存成功：${error.message || '本地存储空间可能不足。'}\n请检查浏览器存储空间，或尝试使用较小的音频文件。`);
+    }
+  });
+
+  async function restorePortfolioLocalData() {
+    const localNote = document.querySelector('.portfolio-local-note');
+    try {
+      await portfolioDbReady;
+      if (navigator.storage && typeof navigator.storage.persist === 'function') {
+        navigator.storage.persist().catch(() => {});
+      }
+      const covers = await dbGetAll('projectCovers');
+      covers.forEach(item => applyProjectCover(item.projectId, item.blob));
+      await Promise.all(trackGridIds.map(renderProjectTracks));
+      if (localNote) localNote.dataset.storageReady = 'true';
+    } catch (error) {
+      console.error('本地作品数据库初始化失败：', error);
+      if (localNote) {
+        localNote.textContent = `STORAGE ERROR / 当前浏览器无法启用本地作品数据库：${error.message || '请使用支持 IndexedDB 的现代浏览器，并通过同一网站地址访问。'}`;
+        localNote.style.color = '#d88b91';
+      }
+    }
+  }
+  restorePortfolioLocalData();
+
+  // Editable project descriptions remain in localStorage, separate from image/audio blobs.
+  const descriptionDialog = document.getElementById('projectDescriptionDialog');
+  const descriptionForm = document.getElementById('projectDescriptionForm');
+  const descriptionInput = document.getElementById('projectDescriptionInput');
+  const descriptionStorageKey = 'markidaProjectDescriptionsV109';
+  let selectedDescriptionProject = '';
+  let savedDescriptions = {};
+  try {
+    const parsed = JSON.parse(localStorage.getItem(descriptionStorageKey) || '{}');
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) savedDescriptions = parsed;
+  } catch (error) { savedDescriptions = {}; }
+  document.querySelectorAll('[data-project-description]').forEach(node => {
+    const projectId = node.dataset.projectDescription;
+    if (typeof savedDescriptions[projectId] === 'string') node.textContent = savedDescriptions[projectId];
+    node.hidden = !node.textContent.trim();
+  });
+  document.querySelectorAll('[data-edit-description]').forEach(button => button.addEventListener('click', () => {
+    selectedDescriptionProject = button.dataset.editDescription;
+    const node = document.querySelector(`[data-project-description="${selectedDescriptionProject}"]`);
+    descriptionInput.value = node?.textContent || '';
+    document.getElementById('projectDescriptionDialogTitle').textContent = `编辑：${projectNames[selectedDescriptionProject] || '项目说明'}`;
+    descriptionDialog.showModal();
+    window.setTimeout(() => descriptionInput.focus(), 40);
+  }));
+  document.getElementById('closeProjectDescriptionDialog').addEventListener('click', () => descriptionDialog.close());
+  document.getElementById('cancelProjectDescription').addEventListener('click', () => descriptionDialog.close());
+  descriptionDialog.addEventListener('click', event => { if (event.target === descriptionDialog) descriptionDialog.close(); });
+  descriptionForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const node = document.querySelector(`[data-project-description="${selectedDescriptionProject}"]`);
+    if (!node) return;
+    const value = descriptionInput.value.trim();
+    node.textContent = value;
+    node.hidden = !value;
+    savedDescriptions[selectedDescriptionProject] = value;
+    try { localStorage.setItem(descriptionStorageKey, JSON.stringify(savedDescriptions)); }
+    catch (error) { alert('项目说明保存失败，可能是浏览器本地存储空间不足。'); }
+    descriptionDialog.close();
+  });
+
+  document.querySelectorAll('[data-scroll-project]').forEach(button => button.addEventListener('click', () => {
+    const target = document.getElementById(button.dataset.scrollProject);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+
+  document.getElementById('copyEmail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('13120949868@163.com');document.getElementById('copyEmail').textContent='已复制';}catch(e){location.href='mailto:13120949868@163.com';}});
+})();
+</script>
+</div><!-- /site-scale -->
+</body>
+</html>
