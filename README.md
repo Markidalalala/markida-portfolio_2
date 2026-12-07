@@ -13,3 +13,4 @@ Static single-page portfolio site based on the existing MARKIDA V10.18 source.
 ## Important note about editable site content
 
 The existing website uses browser-local storage (localStorage / IndexedDB) for some edits and uploaded media. Changes saved only in a browser are not automatically committed to this repository and are not synchronized to other visitors or devices. To publish changes to everyone using this workflow, edit the actual site source/assets in this repository and push the changes. A shared online editing CMS would require a separate backend such as Supabase.
+MARKIDA - GitHub auto deployment test
